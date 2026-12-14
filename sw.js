@@ -25,7 +25,9 @@ self.addEventListener('fetch', function(event) {
   // Wikimedia 이미지와 사이트의 국기 아이콘만 캐시
   var isWiki = url.indexOf('upload.wikimedia.org') !== -1;
   var isFlag = url.indexOf('/flags/') !== -1 && url.slice(-4) === '.png';
-  if (!isWiki && !isFlag) return;
+  var isMap = url.indexOf('/map/world-map.json') !== -1;
+  var isThumb = url.indexOf('i.ytimg.com') !== -1;
+  if (!isWiki && !isFlag && !isMap && !isThumb) return;
 
   // 캐시 우선: 한 번 받은 그림은 다시 받지 않음 (느린 학교 인터넷용)
   event.respondWith(

@@ -282,6 +282,24 @@
   .more-btn { align-self: flex-start; background: transparent; color: #37003C; border: 1px solid #c9bcd3; border-radius: 6px; padding: 7px 12px; font-size: 13px; font-family: inherit; cursor: pointer; }
   .more-btn:hover { background: #f3eef6; }
   .sym-body .source-line { margin-top: 0; }
+  .map-box { grid-column: span 2; }
+  @media (max-width: 1100px) { .map-box { grid-column: auto; } }
+  .map-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+  .map-head .info-section-title { margin: 0; }
+  .map-btns { display: inline-flex; border: 1px solid var(--border); border-radius: 6px; overflow: hidden; }
+  .map-zoom { background: #fff; border: 0; padding: 5px 12px; font-size: 12px; font-family: inherit; color: var(--ink-muted); cursor: pointer; }
+  .map-zoom.on { background: #37003C; color: #fff; }
+  .loc-map { width: 100%; aspect-ratio: 16 / 10; border-radius: 6px; overflow: hidden; background: #D6F1FF; border: 1px solid var(--border); }
+  .loc-map svg { width: 100%; height: 100%; display: block; }
+  .m-sea { fill: #D6F1FF; }
+  .m-grat { fill: none; stroke: #b9dcef; stroke-width: 0.5px; vector-effect: non-scaling-stroke; }
+  .m-land { fill: #F7F3EA; stroke: #9aa5b1; stroke-width: 0.6px; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+  .m-land.on { fill: #f94144; stroke: #8f1d1f; }
+  .m-land.parent { fill: #fbd5d5; }
+  .m-dot { fill: #f94144; stroke: #fff; stroke-width: 1.5px; vector-effect: non-scaling-stroke; }
+  .m-ring { fill: none; stroke: #f94144; stroke-width: 2px; vector-effect: non-scaling-stroke; opacity: .7; }
+  .map-more { display: inline-block; margin-top: 8px; font-size: 12px; color: var(--accent); text-decoration: none; }
+  .map-more:hover { text-decoration: underline; }
   .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; align-items: start; }
   .info-box { border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; min-width: 0; }
   .info-box .info-section-title { font-size: 11px; }
@@ -854,9 +872,11 @@ function renderPage(c) {
    .join('');
 
   const parts = [];
-  // 지도: 누를 때만 불러오기
-  let mapBox = `<div class="info-box"><div class="info-section-title">지도</div>`
-    + `<div class="map-wrap" style="border:0"><button class="lazy-btn" data-src="${mapUrl}" onclick="loadMap(this)">지도 불러오기</button></div>`;
+  // 지도: 컬러링 지도(Natural Earth)로 위치 표시. 자세한 지도는 새 창
+  let mapBox = `<div class="info-box map-box"><div class="map-head"><span class="info-section-title">위치</span>`
+    + `<span class="map-btns"><button class="map-zoom${mapWorld ? '' : ' on'}" onclick="setMapWorld(false)">가까이</button><button class="map-zoom${mapWorld ? ' on' : ''}" onclick="setMapWorld(true)">세계</button></span></div>`
+    + `<div id="loc-map" class="loc-map"></div>`
+    + `<a class="map-more" href="https://www.google.com/maps/search/${mapQuery}" target="_blank" rel="noopener">구글 지도에서 자세히 보기 ↗</a>`;
   if (c.safetyUrl) {
     mapBox += `<a class="safety-btn" href="${c.safetyUrl}" target="_blank" rel="noopener"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>외교부 해외안전여행 정보</a>`;
   }
@@ -891,6 +911,7 @@ function renderPage(c) {
   }
 
   document.getElementById('info-grid').innerHTML = parts.join('');
+  showLocMap(c);
   applyFlagBand(c);
 
   document.getElementById('tb-name').textContent = c.name;
@@ -942,6 +963,65 @@ function toggleDesc(btn) {
   const d = btn.previousElementSibling;
   const open = d.classList.toggle('clamp') === false;
   btn.textContent = open ? '접기 ⌃' : '해설 더 보기 ⌄';
+}
+
+// ── 위치 지도 (컬러링 지도 데이터) ──
+let WORLD = null, worldP = null, mapSvg = null, mapWorld = false, mapCur = null;
+function loadWorld() {
+  if (!worldP) worldP = fetch('map/world-map.json?v=2').then(r => r.json()).then(d => { WORLD = d; buildMapSvg(); return d; });
+  return worldP;
+}
+function buildMapSvg() {
+  const NS = 'http://www.w3.org/2000/svg';
+  let h = `<path class="m-sea" d="${WORLD.sphere}"/><path class="m-grat" d="${WORLD.grat}"/>`;
+  for (const k in WORLD.shapes) h += `<path class="m-land" id="m-${k}" d="${WORLD.shapes[k]}"/>`;
+  h += `<circle class="m-ring" r="0"/><circle class="m-dot" r="0"/>`;
+  const svg = document.createElementNS(NS, 'svg');
+  svg.setAttribute('viewBox', `0 0 ${WORLD.w} ${WORLD.h}`);
+  svg.setAttribute('role', 'img');
+  svg.innerHTML = h;
+  mapSvg = svg;
+}
+function setMapWorld(v) {
+  mapWorld = v;
+  document.querySelectorAll('.map-zoom').forEach((b, i) => b.classList.toggle('on', (i === 1) === v));
+  if (mapCur) showLocMap(mapCur);
+}
+function showLocMap(c) {
+  mapCur = c;
+  const host = document.getElementById('loc-map');
+  if (!host) return;
+  loadWorld().then(() => {
+    if (mapCur !== c) return;
+    const info = WORLD.map[c.id] || null;
+    mapSvg.querySelectorAll('.on,.parent').forEach(el => el.classList.remove('on', 'parent'));
+    mapSvg.setAttribute('aria-label', c.name + ' 위치 지도');
+    let cx = WORLD.w / 2, cy = WORLD.h / 2, vw = WORLD.w, vh = WORLD.h;
+    const ring = mapSvg.querySelector('.m-ring'), dot = mapSvg.querySelector('.m-dot');
+    ring.setAttribute('r', 0); dot.setAttribute('r', 0);
+    if (info && info.m) {
+      const el = mapSvg.getElementById ? mapSvg.getElementById('m-' + info.m) : mapSvg.querySelector('#m-' + info.m);
+      if (el) el.classList.add(info.sub ? 'parent' : 'on');
+      const b = WORLD.boxes[info.m];
+      const bw = b ? b[2] - b[0] : 0, bh = b ? b[3] - b[1] : 0;
+      const tiny = !b || info.sub || (bw < 6 && bh < 6);
+      if (!mapWorld) {
+        const aspect = 16 / 10;
+        if (tiny && info.pt) { cx = info.pt[0]; cy = info.pt[1]; vw = 170; }
+        else { cx = (b[0] + b[2]) / 2; cy = (b[1] + b[3]) / 2; vw = Math.max(bw * 2.6, bh * 2.6 * aspect, 150); }
+        vw = Math.min(vw, WORLD.w); vh = vw / aspect;
+      }
+      if (info.pt && (tiny || mapWorld)) {
+        const r = Math.max(vw * 0.012, 2);
+        dot.setAttribute('cx', info.pt[0]); dot.setAttribute('cy', info.pt[1]); dot.setAttribute('r', r);
+        ring.setAttribute('cx', info.pt[0]); ring.setAttribute('cy', info.pt[1]); ring.setAttribute('r', r * 2.6);
+      }
+    }
+    let x = cx - vw / 2, y = cy - vh / 2;
+    if (vw >= WORLD.w) { x = 0; y = 0; vw = WORLD.w; vh = WORLD.h; }
+    mapSvg.setAttribute('viewBox', `${x.toFixed(1)} ${y.toFixed(1)} ${vw.toFixed(1)} ${vh.toFixed(1)}`);
+    host.appendChild(mapSvg);
+  }).catch(() => { host.innerHTML = '<div class="coming-soon">지도를 불러오지 못했어요</div>'; });
 }
 
 function loadMap(btn) {
