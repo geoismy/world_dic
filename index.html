@@ -308,6 +308,53 @@
   .lyr.ko { color: #2d2a3a; }
   .lyr-lang { font-size: 12px; color: var(--ink-faint); margin-bottom: 4px; }
   .lyr-v { font-size: 12px; font-weight: 700; color: #37003C; margin-top: 8px; }
+  /* ── 나라 신분증 띠 ── */
+  #band-toggle { display: none; width: 100%; border: 0; border-bottom: 1px solid var(--border); background: #f8f9fb; padding: 10px 2rem; font-family: inherit; font-size: 13px; color: #37003C; text-align: left; cursor: pointer; }
+  #band-toggle:hover { background: #f0edf3; }
+  #info-band { display: flex; flex-wrap: wrap; background: #f8f9fb; }
+  .ib { padding: 14px 18px; border-left: 1px solid #e3e8ec; min-width: 0; font-size: 13px; line-height: 1.55; box-sizing: border-box; }
+  .ib:first-child { border-left: 0; padding-left: 2rem; }
+  .ib:last-child { padding-right: 2rem; }
+  .ib-map { flex: 0 0 auto; display: flex; flex-direction: column; gap: 6px; }
+  .ib-intro { flex: 1.6 1 240px; display: flex; flex-direction: column; gap: 3px; }
+  .ib-anthem { flex: 1.2 1 240px; }
+  .ib-lang { flex: 1 1 180px; }
+  .ib-size { flex: 1 1 180px; }
+  .ib-t { font-size: 11px; color: var(--ink-faint); margin-bottom: 4px; }
+  .mini-map { width: 200px; height: 128px; border-radius: 6px; overflow: hidden; border: 1px solid var(--border); background: #D6F1FF; cursor: zoom-in; }
+  .mini-map svg, .mm-host svg { width: 100%; height: 100%; display: block; }
+  .ib-links { display: flex; flex-wrap: wrap; gap: 2px 10px; font-size: 11px; }
+  .ib-links a { color: var(--accent); text-decoration: none; }
+  .ib-links a:hover { text-decoration: underline; }
+  .ib-links a.safe { color: #16a34a; }
+  .ib-anthem-row { display: flex; gap: 12px; align-items: flex-start; }
+  .ib-anthem-text { flex: 1 1 auto; min-width: 0; }
+  .ib-a-title { font-size: 15px; font-weight: 700; color: var(--ink); line-height: 1.4; }
+  .ib-a-title .title-meaning, .ib-a-title .sub { font-size: 12px; font-weight: 400; color: var(--ink-faint); }
+  .ib .anthem-note { font-size: 12px; line-height: 1.6; margin: 4px 0 0; color: #3c4a57; }
+  .yt-mini { flex: 0 0 120px; height: 68px; position: relative; border-radius: 6px; overflow: hidden; background: #222; border: 1px solid var(--border); display: block; }
+  .yt-mini img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .yt-mini .play { position: absolute; left: 50%; top: 50%; width: 38px; height: 26px; margin: -13px 0 0 -19px; background: rgba(204,0,0,.92); border-radius: 7px; }
+  .yt-mini .play::after { content: ''; position: absolute; left: 15px; top: 7px; border-style: solid; border-width: 6px 0 6px 10px; border-color: transparent transparent transparent #fff; }
+  .yt-mini:hover .play { background: #ff0000; }
+  .ib-lang-name { font-weight: 500; margin-bottom: 2px; }
+  .ib-greet { display: flex; gap: 6px; }
+  .ib-greet span:first-child { flex: 0 0 44px; font-size: 11px; color: var(--ink-faint); padding-top: 1px; }
+  .mb-head { display: flex; justify-content: space-between; font-size: 12px; }
+  .mb-track { position: relative; height: 8px; background: #e3e8ec; border-radius: 4px; margin: 3px 0 2px; }
+  .mb-fill { height: 8px; background: #d52b1e; border-radius: 4px; }
+  .mb-kr { position: absolute; top: -3px; width: 2px; height: 14px; background: #37003C; }
+  .mb-note { font-size: 11px; color: var(--ink-faint); margin-bottom: 6px; }
+  #map-modal { position: fixed; inset: 0; z-index: 450; background: rgba(10,10,20,.6); display: none; align-items: center; justify-content: center; padding: 4vh 4vw; }
+  #map-modal.open { display: flex; }
+  .mm-box { background: #fff; border-radius: 12px; padding: 14px 16px 16px; width: min(1100px, 100%); display: flex; flex-direction: column; gap: 10px; }
+  .mm-right { display: flex; align-items: center; gap: 10px; }
+  .mm-close { border: 1px solid var(--border); background: #fff; border-radius: 6px; width: 34px; height: 30px; cursor: pointer; font-size: 14px; }
+  .mm-host { width: 100%; aspect-ratio: 16 / 10; max-height: 76vh; border-radius: 8px; overflow: hidden; background: #D6F1FF; border: 1px solid var(--border); }
+  @media (max-width: 1100px) {
+    #band-toggle { display: block; }
+    body.band-closed #info-band { display: none; }
+  }
   .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; align-items: start; }
   .info-box { border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; min-width: 0; }
   .info-box .info-section-title { font-size: 11px; }
@@ -329,7 +376,7 @@
     body { flex-direction: column; }
     #sticky-head { position: relative; }
     #top-bar { padding: 1rem 1.25rem 0.5rem; }
-    #tb-summary { padding: 0 1.25rem 0.8rem; }
+    .ib:first-child { padding-left: 1.25rem; } .ib:last-child { padding-right: 1.25rem; } #band-toggle { padding: 10px 1.25rem; }
     .sum-row { flex-direction: column; gap: 1px; }
     .sum-row .sum-label { width: auto; }
     #sidebar { width: 100%; height: auto; position: relative; min-height: auto; overflow: visible; }
@@ -461,9 +508,10 @@
       <span class="en" id="tb-en"></span>
       <div class="tag-list" id="tb-tags"></div>
     </div>
-    <div id="tb-summary"></div>
-    <div id="flag-band"></div>
     </div>
+    <button id="band-toggle" onclick="toggleBand()" aria-controls="info-band"></button>
+    <section id="info-band" aria-label="나라 소개"></section>
+    <div id="flag-band"></div>
     <div id="page-body">
       <section id="kw-panel" aria-label="키워드가 같은 나라 비교" hidden>
         <div class="kw-head"><button class="kw-close" onclick="clearKeyword()">✕ 키워드 풀기</button></div>
@@ -474,12 +522,19 @@
         <article class="sym-card" id="col-emblem"></article>
         <article class="sym-card" id="col-football"></article>
       </section>
-      <section class="info-grid" id="info-grid" aria-label="나라 정보"></section>
     </div>
   </div>
 </main>
 
 <div id="lightbox" onclick="closeLightbox()" role="dialog" aria-label="크게 보기"><img alt=""></div>
+<div id="map-modal" role="dialog" aria-label="위치 지도 크게 보기" onclick="if(event.target===this)closeMapModal()">
+  <div class="mm-box">
+    <div class="map-head"><span class="info-section-title" id="mm-title">위치</span>
+      <span class="mm-right"><span class="map-btns"><button class="map-zoom on" onclick="setMapWorld(false)">가까이</button><button class="map-zoom" onclick="setMapWorld(true)">세계</button></span>
+      <button class="mm-close" onclick="closeMapModal()" aria-label="닫기">✕</button></span></div>
+    <div id="mm-host" class="mm-host"></div>
+  </div>
+</div>
 
 <script>
 const TRIVIA = [
@@ -867,6 +922,17 @@ function compareBar(labelKo, valStr, krVal, fmt, unitName) {
   </div>`;
 }
 
+function miniBar(label, valStr, krVal, fmt) {
+  const v = parseNum(valStr);
+  if (v == null) return '';
+  const maxV = Math.max(v, krVal);
+  const r = v / krVal;
+  const note = r >= 10 ? `남한의 약 ${Math.round(r)}배` : r >= 0.5 ? `남한의 약 ${r.toFixed(1)}배` : `남한의 약 ${Math.round(1 / r).toLocaleString('ko-KR')}분의 1`;
+  return `<div class="mb-head"><span>${label}</span><b>${fmt(v)}</b></div>`
+    + `<div class="mb-track"><div class="mb-fill" style="width:${Math.max(1.5, v / maxV * 100)}%"></div><div class="mb-kr" style="left:calc(${krVal / maxV * 100}% - 1px)"></div></div>`
+    + `<div class="mb-note">${note}</div>`;
+}
+
 function renderPage(c) {
   const nicknameHtml = (c.nicknames||[]).map(n =>
     `<div class="nickname-item">${n}</div>`
@@ -883,58 +949,47 @@ function renderPage(c) {
    .map(g => `<div class="greet-row"><span class="g-label">${g[0]}</span><span class="g-val">${g[1]}</span></div>`)
    .join('');
 
-  const parts = [];
-  // 지도: 컬러링 지도(Natural Earth)로 위치 표시. 자세한 지도는 새 창
-  let mapBox = `<div class="info-box map-box"><div class="map-head"><span class="info-section-title">위치</span>`
-    + `<span class="map-btns"><button class="map-zoom${mapWorld ? '' : ' on'}" onclick="setMapWorld(false)">가까이</button><button class="map-zoom${mapWorld ? ' on' : ''}" onclick="setMapWorld(true)">세계</button></span></div>`
-    + `<div id="loc-map" class="loc-map"></div>`
-    + `<div class="map-links"><a class="map-more" href="https://geois.my/worldmap" target="_blank" rel="noopener">geois.my/worldmap에서 보기 ↗</a>`
-    + `<a class="map-more" href="https://www.google.com/maps/search/${mapQuery}" target="_blank" rel="noopener">구글 지도에서 보기 ↗</a></div>`;
-  if (c.safetyUrl) {
-    mapBox += `<a class="safety-btn" href="${c.safetyUrl}" target="_blank" rel="noopener"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>외교부 해외안전여행 정보</a>`;
-  }
-  parts.push(mapBox + `</div>`);
+  const band = [];
+  // ① 작은 위치 지도 (누르면 크게)
+  band.push(`<div class="ib ib-map"><div id="loc-map" class="mini-map" onclick="openMapModal()" title="누르면 크게"></div>`
+    + `<div class="ib-links"><a href="https://geois.my/worldmap" target="_blank" rel="noopener">worldmap ↗</a>`
+    + `<a href="https://www.google.com/maps/search/${mapQuery}" target="_blank" rel="noopener">구글 지도 ↗</a>`
+    + (c.safetyUrl ? `<a class="safe" href="${c.safetyUrl}" target="_blank" rel="noopener">해외안전여행 ↗</a>` : '')
+    + `</div></div>`);
 
-  // 국가: 누를 때만 영상 불러오기
+  // ② 이름 유래 · 별명 · 주요 도시 · 태그
+  const sumParts = [];
+  if (c.meaning) sumParts.push(`<div class="sum-row"><span class="sum-label">나라이름 유래</span><span class="sum-val">${c.meaning}</span></div>`);
+  if ((c.nicknames||[]).length) sumParts.push(`<div class="sum-row"><span class="sum-label">별명</span><span class="sum-val">${c.nicknames.join(' · ')}</span></div>`);
+  const cities = c.majorCities || c.capital;
+  if (cities) sumParts.push(`<div class="sum-row"><span class="sum-label">주요 도시</span><span class="sum-val">${cities}</span></div>`);
+  if ((c.cultureTags||[]).length) {
+    const tags = c.cultureTags.map(t => `<span class="culture-tag" onclick="filterByCultureTag('${t.replace(/'/g,"\\'")}')" title="#${t} 태그가 있는 나라·지역 보기">#${t}</span>`).join('');
+    sumParts.push(`<div class="sum-row"><span class="sum-label">&nbsp;</span><span class="sum-val sum-tags">${tags}</span></div>`);
+  }
+  band.push(`<div class="ib ib-intro">${sumParts.join('')}</div>`);
+
+  // ③ 국가: 영상은 누르면 유튜브 새 창
   const embedUrl = ytEmbedUrl(c.anthemYoutube);
-  let anthemBox = `<div class="info-box"><div class="info-section-title">국가 (國歌)</div>`
-    + `<div class="anthem-name"><div class="title">${anthemTitleHtml(c)}</div><div class="sub">${c.anthem.sub || ''}</div></div>`
-    + (c.anthemNote ? `<div class="anthem-note">${c.anthemNote}</div>` : '');
-  if (embedUrl) {
-    const vid = embedUrl.split('/embed/')[1].split('?')[0];
-    anthemBox += `<div class="anthem-slot"><button class="yt-thumb" data-src="${embedUrl}&autoplay=1" onclick="loadAnthem(this)" aria-label="국가 영상 재생"><img src="https://i.ytimg.com/vi/${vid}/mqdefault.jpg" alt="" loading="lazy" onerror="this.style.display='none'"><span class="play"></span></button></div>`;
-  } else {
-    anthemBox += `<a class="yt-btn-sm" href="${ytSearchUrl(c.en)}" target="_blank" rel="noopener">▶ 유튜브에서 찾기</a>`;
-  }
-  parts.push(anthemBox + `</div>`);
+  const vid = embedUrl ? embedUrl.split('/embed/')[1].split('?')[0] : '';
+  const ytLink = vid
+    ? `<a class="yt-mini" href="https://www.youtube.com/watch?v=${vid}" target="_blank" rel="noopener" title="유튜브에서 국가 보기 (새 창)"><img src="https://i.ytimg.com/vi/${vid}/mqdefault.jpg" alt="" loading="lazy" onerror="this.style.display='none'"><span class="play"></span></a>`
+    : `<a class="yt-btn-sm" href="${ytSearchUrl(c.en)}" target="_blank" rel="noopener">▶ 유튜브에서 찾기</a>`;
+  band.push(`<div class="ib ib-anthem"><div class="ib-t">국가 (國歌)</div><div class="ib-anthem-row"><div class="ib-anthem-text">`
+    + `<div class="ib-a-title">${anthemTitleHtml(c)} <span class="sub">${c.anthem.sub || ''}</span></div>`
+    + (c.anthemNote ? `<div class="anthem-note">${c.anthemNote}</div>` : '')
+    + `</div>${ytLink}</div></div>`);
 
-  if (SHOW_LYRICS && c.lyrics) {
-    const verseHtml = (blk) => blk.verses.map(v =>
-      (v.title ? `<div class="lyr-v">${v.title}</div>` : '') + v.lines.map(l => `<div>${l}</div>`).join('')).join('');
-    let lb = `<div class="info-box lyrics-box"><div class="info-section-title">국가 가사</div><div class="lyr-cols">`;
-    lb += `<div class="lyr"><div class="lyr-lang">${c.lyrics.original.lang || '원문'}</div>${verseHtml(c.lyrics.original)}</div>`;
-    if (c.lyrics.translation) lb += `<div class="lyr ko"><div class="lyr-lang">${c.lyrics.translation.lang || '한국어 번역'}</div>${verseHtml(c.lyrics.translation)}</div>`;
-    lb += `</div></div>`;
-    parts.push(lb);
-  }
+  // ④ 언어와 인사
+  const greets = [['안녕', c.greetHello], ['고마워', c.greetThanks], ['사랑해', c.greetLove]].filter(g => g[1])
+    .map(g => `<div class="ib-greet"><span>${g[0]}</span><span>${g[1]}</span></div>`).join('');
+  if (c.language || greets) band.push(`<div class="ib ib-lang"><div class="ib-t">언어와 인사</div>${c.language ? `<div class="ib-lang-name">${c.language}</div>` : ''}${greets}</div>`);
 
-  if (c.language || greetHtml) {
-    let block = `<div class="info-box"><div class="info-section-title">언어와 인사</div>`;
-    if (c.language) block += `<div class="info-line" style="margin-bottom:5px">${c.language}</div>`;
-    block += greetHtml + `</div>`;
-    parts.push(block);
-  }
+  // ⑤ 규모 (남한과 비교)
+  const mb = miniBar('인구', c.population, KR_POP, fmtPop) + miniBar('면적', c.area, KR_AREA, fmtArea);
+  if (mb) band.push(`<div class="ib ib-size"><div class="ib-t">규모 (세로선 = 남한)</div>${mb}${c.popAreaSource ? `<div class="mb-note">출처: ${c.popAreaSource}</div>` : ''}</div>`);
 
-  const popBar = compareBar('인구', c.population, KR_POP, fmtPop, '이 나라');
-  const areaBar = compareBar('면적', c.area, KR_AREA, fmtArea, '이 나라');
-  if (popBar || areaBar) {
-    let block = `<div class="info-box"><div class="info-section-title">규모 (남한과 비교)</div>`;
-    block += popBar + areaBar;
-    if (c.popAreaSource) block += `<div class="src-note">출처: ${c.popAreaSource}</div>`;
-    parts.push(block + `</div>`);
-  }
-
-  document.getElementById('info-grid').innerHTML = parts.join('');
+  document.getElementById('info-band').innerHTML = band.join('');
   showLocMap(c);
   applyFlagBand(c);
 
@@ -945,22 +1000,6 @@ function renderPage(c) {
     + (c.colors||[]).map(t=>`<span class="tag-pill color-tag" onclick="filterByTagPill('${t.replace(/'/g,"\\'")}','color')" style="cursor:pointer" title="${t} 색 보기">${t}</span>`).join('');
   document.getElementById('tb-tags').innerHTML = tagHtml;
 
-  const sumParts = [];
-  if (c.meaning) {
-    sumParts.push(`<div class="sum-row"><span class="sum-label">나라이름 유래</span><span class="sum-val">${c.meaning}</span></div>`);
-  }
-  if ((c.nicknames||[]).length) {
-    sumParts.push(`<div class="sum-row"><span class="sum-label">별명</span><span class="sum-val">${c.nicknames.join(' · ')}</span></div>`);
-  }
-  const cities = c.majorCities || c.capital;
-  if (cities) {
-    sumParts.push(`<div class="sum-row"><span class="sum-label">주요 도시</span><span class="sum-val">${cities}</span></div>`);
-  }
-  if ((c.cultureTags||[]).length) {
-    const tags = c.cultureTags.map(t => `<span class="culture-tag" onclick="filterByCultureTag('${t.replace(/'/g,"\\'")}')" title="#${t} 태그가 있는 나라·지역 보기">#${t}</span>`).join('');
-    sumParts.push(`<div class="sum-row"><span class="sum-label">&nbsp;</span><span class="sum-val sum-tags">${tags}</span></div>`);
-  }
-  document.getElementById('tb-summary').innerHTML = sumParts.join('');
 
   document.getElementById('col-flag').innerHTML = symCard('국기', imgBox(c.flag, 'flag', c.name + ' 국기'),
     c.ready ? c.flagDesc : '', '해설 준비 중입니다', c.flagWiki, '위키백과 원문 보기 ↗');
@@ -1011,9 +1050,34 @@ function setMapWorld(v) {
   document.querySelectorAll('.map-zoom').forEach((b, i) => b.classList.toggle('on', (i === 1) === v));
   if (mapCur) showLocMap(mapCur);
 }
+let mapModalOpen = false;
+function openMapModal() {
+  mapModalOpen = true;
+  document.getElementById('map-modal').classList.add('open');
+  document.getElementById('mm-title').textContent = (mapCur ? mapCur.name + ' ' : '') + '위치';
+  if (mapCur) showLocMap(mapCur);
+}
+function closeMapModal() {
+  mapModalOpen = false;
+  document.getElementById('map-modal').classList.remove('open');
+  if (mapCur) showLocMap(mapCur);
+}
+let bandClosed = true;
+try { bandClosed = localStorage.getItem('bandClosed') !== 'false'; } catch (e) {}
+function applyBandState() {
+  document.body.classList.toggle('band-closed', bandClosed);
+  const b = document.getElementById('band-toggle');
+  b.setAttribute('aria-expanded', String(!bandClosed));
+  b.textContent = bandClosed ? '▼ 나라 소개 펼치기 (지도·국가·언어·규모)' : '▲ 나라 소개 접기';
+}
+function toggleBand() {
+  bandClosed = !bandClosed;
+  try { localStorage.setItem('bandClosed', String(bandClosed)); } catch (e) {}
+  applyBandState();
+}
 function showLocMap(c) {
   mapCur = c;
-  const host = document.getElementById('loc-map');
+  const host = mapModalOpen ? document.getElementById('mm-host') : document.getElementById('loc-map');
   if (!host) return;
   loadWorld().then(() => {
     if (mapCur !== c) return;
@@ -1029,13 +1093,13 @@ function showLocMap(c) {
       const b = WORLD.boxes[info.m];
       const bw = b ? b[2] - b[0] : 0, bh = b ? b[3] - b[1] : 0;
       const tiny = !b || info.sub || (bw < 6 && bh < 6);
-      if (!mapWorld) {
+      if (!(mapWorld && mapModalOpen)) {
         const aspect = 16 / 10;
         if (tiny && info.pt) { cx = info.pt[0]; cy = info.pt[1]; vw = 170; }
         else { cx = (b[0] + b[2]) / 2; cy = (b[1] + b[3]) / 2; vw = Math.max(bw * 2.6, bh * 2.6 * aspect, 150); }
         vw = Math.min(vw, WORLD.w); vh = vw / aspect;
       }
-      if (info.pt && (tiny || mapWorld)) {
+      if (info.pt && (tiny || (mapWorld && mapModalOpen))) {
         const r = Math.max(vw * 0.012, 2);
         dot.setAttribute('cx', info.pt[0]); dot.setAttribute('cy', info.pt[1]); dot.setAttribute('r', r);
         ring.setAttribute('cx', info.pt[0]); ring.setAttribute('cy', info.pt[1]); ring.setAttribute('r', r * 2.6);
@@ -1253,7 +1317,7 @@ window.addEventListener('hashchange', function() {
 });
 
 document.addEventListener('keydown', function(e) {
-  if (e.key === 'Escape') { closeLightbox(); return; }
+  if (e.key === 'Escape') { closeLightbox(); closeMapModal(); return; }
   if (['ArrowLeft','ArrowUp','ArrowRight','ArrowDown'].includes(e.key)) {
     if (document.activeElement.id === 'search') return;
     e.preventDefault();
@@ -1266,6 +1330,7 @@ if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('./sw.js').catch(function(){});
 }
 showRandomTrivia();
+applyBandState();
 loadFromSheet();
 </script>
 </body>
