@@ -902,7 +902,7 @@ function renderPage(c) {
     + (c.anthemNote ? `<div class="anthem-note">${c.anthemNote}</div>` : '');
   if (embedUrl) {
     const vid = embedUrl.split('/embed/')[1].split('?')[0];
-    anthemBox += `<div class="anthem-slot"><button class="yt-thumb" data-src="${embedUrl}&autoplay=1" onclick="loadAnthem(this)" aria-label="국가 영상 재생"><img src="https://i.ytimg.com/vi/${vid}/mqdefault.jpg" alt="" loading="lazy"><span class="play"></span></button></div>`;
+    anthemBox += `<div class="anthem-slot"><button class="yt-thumb" data-src="${embedUrl}&autoplay=1" onclick="loadAnthem(this)" aria-label="국가 영상 재생"><img src="https://i.ytimg.com/vi/${vid}/mqdefault.jpg" alt="" loading="lazy" onerror="this.style.display='none'"><span class="play"></span></button></div>`;
   } else {
     anthemBox += `<a class="yt-btn-sm" href="${ytSearchUrl(c.en)}" target="_blank" rel="noopener">▶ 유튜브에서 찾기</a>`;
   }
