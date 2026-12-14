@@ -79,7 +79,7 @@
   #country-page { display: none; flex-direction: column; flex: 1; }
   #sticky-head { position: sticky; top: 0; z-index: 10; background: #fff; }
   #top-bar {
-    padding: 1.25rem 2rem 0.6rem; background: #fff; border-bottom: none;
+    padding: 1.25rem 170px 0.6rem 2rem; background: #fff; border-bottom: none;
     display: flex; align-items: center; flex-wrap: wrap; gap: 12px;
   }
   #tb-summary { padding: 0 2rem 0.9rem; background: #fff; display: flex; flex-direction: column; gap: 3px; }
@@ -251,7 +251,53 @@
   .src-note { font-size: 9px; color: var(--ink-faint); margin-top: 6px; font-style: italic; }
   .culture-tags { display: flex; flex-wrap: wrap; gap: 5px 10px; }
   .culture-tag { font-size: 12px; color: var(--accent); line-height: 1.5; }
-  @media (max-width: 860px) {
+
+  /* ── 안 B: 큰 카드 갤러리 ── */
+  #page-body { padding: 1.25rem 2rem 4rem; display: flex; flex-direction: column; gap: 1.5rem; }
+  #kw-panel { border: 2px solid var(--hl); border-radius: 12px; padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 10px; }
+  #kw-panel[hidden] { display: none; }
+  .kw-head { display: flex; justify-content: flex-end; }
+  .kw-close { background: #fff; color: #37003C; border: 1px solid #c9bcd3; border-radius: 6px; padding: 8px 14px; font-size: 13px; font-family: inherit; cursor: pointer; min-height: 40px; }
+  .kw-close:hover { background: #f3eef6; }
+  .kw-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 10px; max-height: 52vh; overflow-y: auto; padding: 2px; }
+  .kw-item { display: flex; flex-direction: column; gap: 5px; background: none; border: 2px solid transparent; border-radius: 8px; padding: 4px; cursor: pointer; font-family: inherit; text-align: left; color: var(--ink); font-size: 13px; }
+  .kw-item img { width: 100%; aspect-ratio: 4 / 3; object-fit: contain; background: var(--paper-dark); border: 1px solid var(--border); border-radius: 4px; }
+  .kw-item:hover { border-color: #c9bcd3; }
+  .kw-item.active { border-color: #37003C; font-weight: 700; }
+  .sym-cards { display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start; }
+  .sym-card { flex: 1 1 300px; min-width: 0; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; }
+  .sym-img { position: relative; width: 100%; aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center; padding: 6%; }
+  .sym-img.flag { background: #eef3f7; }
+  .sym-img.emblem { background: #f4f1ea; }
+  .sym-img.football { background: #eef5ef; }
+  .sym-img img { max-width: 100%; max-height: 100%; object-fit: contain; cursor: zoom-in; display: block; }
+  .sym-img.flag img { border: 1px solid var(--border); }
+  .sym-img.loading::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(255,255,255,0) 25%, rgba(255,255,255,.55) 50%, rgba(255,255,255,0) 75%); background-size: 200% 100%; animation: skel-shine 1.5s infinite; pointer-events: none; }
+  .sym-img .retry { display: none; position: absolute; font-size: 13px; padding: 8px 14px; border: 1px solid var(--border); border-radius: 6px; background: #fff; cursor: pointer; font-family: inherit; color: var(--ink-muted); }
+  .sym-img.failed img { visibility: hidden; }
+  .sym-img.failed .retry { display: block; }
+  .sym-img .empty { font-size: 14px; color: var(--ink-faint); }
+  .sym-body { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 8px; }
+  .sym-body h3 { font-size: 17px; font-weight: 700; color: var(--ink); }
+  .sym-body .col-desc { font-size: 14px; line-height: 1.85; }
+  .sym-body .col-desc.clamp { display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden; }
+  .more-btn { align-self: flex-start; background: transparent; color: #37003C; border: 1px solid #c9bcd3; border-radius: 6px; padding: 7px 12px; font-size: 13px; font-family: inherit; cursor: pointer; }
+  .more-btn:hover { background: #f3eef6; }
+  .sym-body .source-line { margin-top: 0; }
+  .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; align-items: start; }
+  .info-box { border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; min-width: 0; }
+  .info-box .info-section-title { font-size: 11px; }
+  .lazy-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; width: 100%; min-height: 96px; background: #dfeaf2; color: #2d4a60; border: 1px solid var(--border); border-radius: 6px; font-size: 14px; font-family: inherit; cursor: pointer; }
+  .lazy-btn:hover { background: #d2e2ee; }
+  .lazy-btn.yt { min-height: 44px; width: auto; padding: 0 16px; background: #c00000; color: #fff; border: 0; margin-top: 8px; }
+  .lazy-btn.yt:hover { background: #a00000; }
+  #lightbox { position: fixed; inset: 0; z-index: 500; background: rgba(10,10,20,.88); display: none; align-items: center; justify-content: center; padding: 3vh 3vw; cursor: zoom-out; }
+  #lightbox.open { display: flex; }
+  #lightbox img { max-width: 100%; max-height: 100%; object-fit: contain; background: #fff; border-radius: 4px; }
+  @media (max-width: 640px) {
+    #page-body { padding: 1rem 1rem 6rem; }
+  }
+  @media (max-width: 640px) {
     html, body { overflow-x: hidden; }
     body { flex-direction: column; }
     #sticky-head { position: relative; }
@@ -294,19 +340,8 @@
     #sidebar.list-open ~ #country-col { display: flex; max-height: 60vh; }
     #country-col-head { display: none; }
     #main { margin-left: 0; width: 100%; min-width: 0; }
-    /* 탭 숨기고 세로 스크롤로 */
-    .mobile-tabs { display: none !important; }
-    #four-col-wrap { flex-direction: column; min-height: 0 !important; }
-    #content-cols { display: flex !important; flex-direction: column; }
-    /* 모든 칸을 세로로 쭉 표시 */
-    #col-info, .content-col {
-      display: block !important; width: 100% !important; max-width: 100% !important;
-      min-width: 0 !important; min-height: auto !important; height: auto !important;
-      border-right: none !important; border-bottom: 1px solid var(--border);
-      position: relative !important; padding: 1.5rem 1.25rem 2rem;
-    }
     /* 가로 넘침 방지: iframe·이미지 */
-    .map-wrap iframe, .anthem-video iframe, .flag-img, .emblem-img { max-width: 100%; }
+    .map-wrap iframe, .anthem-video iframe { max-width: 100%; }
     /* 우측 상단 플로팅 → 하단 중앙으로 */
     #notice-float {
       top: auto; bottom: 16px; right: 50%; transform: translateX(50%); z-index: 150;
@@ -402,22 +437,22 @@
     <div id="tb-summary"></div>
     <div id="flag-band"></div>
     </div>
-    <div class="mobile-tabs" id="mobile-tabs">
-      <button class="mobile-tab-btn active" onclick="switchMobileTab('info', this)">🌍 정보</button>
-      <button class="mobile-tab-btn" onclick="switchMobileTab('flag', this)">🏳️ 국기</button>
-      <button class="mobile-tab-btn" onclick="switchMobileTab('emblem', this)">🔰 국장</button>
-      <button class="mobile-tab-btn" onclick="switchMobileTab('football', this)">⚽ 축구협회·연맹</button>
-    </div>
-    <div id="four-col-wrap" style="display:flex;flex:1;align-items:stretch;min-height:100vh;">
-      <div id="col-info" class="mobile-active"></div>
-      <div id="content-cols" style="flex:1;display:grid;grid-template-columns:1fr 1fr 1fr;align-items:stretch;">
-        <div class="content-col col-flag" id="col-flag"></div>
-        <div class="content-col col-emblem" id="col-emblem"></div>
-        <div class="content-col col-football" id="col-football"></div>
-      </div>
+    <div id="page-body">
+      <section id="kw-panel" aria-label="키워드가 같은 나라 비교" hidden>
+        <div class="kw-head"><button class="kw-close" onclick="clearKeyword()">✕ 키워드 풀기</button></div>
+        <div class="kw-grid" id="kw-grid"></div>
+      </section>
+      <section class="sym-cards" aria-label="상징">
+        <article class="sym-card" id="col-flag"></article>
+        <article class="sym-card" id="col-emblem"></article>
+        <article class="sym-card" id="col-football"></article>
+      </section>
+      <section class="info-grid" id="info-grid" aria-label="나라 정보"></section>
     </div>
   </div>
 </main>
+
+<div id="lightbox" onclick="closeLightbox()" role="dialog" aria-label="크게 보기"><img alt=""></div>
 
 <script>
 const TRIVIA = [
@@ -558,7 +593,7 @@ function parseAnthemText(raw) {
 
 function csvToCountry(row) {
   return {
-    code: row.code, name: row.name, en: row.name_en, local: row.name_local || '',
+    id: row.id || '', code: row.code, name: row.name, en: row.name_en, local: row.name_local || '',
     region: row.region, meaning: row.name_meaning || '', capital: row.capital || '',
     language: row.language || '', greetHello: row.greet_hello || '',
     greetThanks: row.greet_thanks || '', greetLove: row.greet_love || '',
@@ -582,29 +617,37 @@ function csvToCountry(row) {
   };
 }
 
-function imgSkel(src, cls, alt) {
-  if (!src) return '';
-  var h = (cls === 'flag-img') ? 'padding-top:62%;height:0' : 'height:140px';
-  return '<div class="img-skel-wrap">'
-    + '<div class="img-skel-anim" style="' + h + '"></div>'
-    + '<img class="' + cls + '" src="' + src + '" alt="' + alt + '" style="display:none" data-src="' + src + '"'
-    + ' onload="var p=this.parentNode;p.querySelector(\'.img-skel-anim\').style.display=\'none\';this.style.display=\'\'"'
-    + ' onerror="var p=this.parentNode;p.querySelector(\'.img-skel-anim\').style.display=\'none\';p.querySelector(\'.img-retry-box\').style.display=\'flex\';this.style.display=\'none\'">'
-    + '<div class="img-retry-box" style="display:none"><span>이미지 로드 실패</span>'
-    + '<button onclick="retryImg(this)">↻ 다시 시도</button></div>'
+function imgBox(src, kind, alt) {
+  if (!src) return '<div class="sym-img ' + kind + '"><span class="empty">그림 준비 중</span></div>';
+  return '<div class="sym-img ' + kind + ' loading">'
+    + '<img src="' + src + '" alt="' + alt + '" data-src="' + src + '" decoding="async"'
+    + ' onload="this.parentNode.classList.remove(\'loading\')"'
+    + ' onerror="this.parentNode.classList.remove(\'loading\');this.parentNode.classList.add(\'failed\')"'
+    + ' onclick="openLightbox(this.src, this.alt)">'
+    + '<button class="retry" onclick="retryImg(this)">↻ 다시 시도</button>'
     + '</div>';
 }
 
 function retryImg(btn) {
-  var wrap = btn.parentNode.parentNode;
-  var img = wrap.querySelector('img');
-  var retry = wrap.querySelector('.img-retry-box');
-  var skel = wrap.querySelector('.img-skel-anim');
-  retry.style.display = 'none';
-  skel.style.cssText = (img.className === 'flag-img') ? 'padding-top:62%;height:0' : 'height:140px';
-  img.style.display = 'none';
+  var box = btn.parentNode;
+  var img = box.querySelector('img');
+  box.classList.remove('failed');
+  box.classList.add('loading');
   img.src = '';
   setTimeout(function() { img.src = img.dataset.src; }, 60);
+}
+
+function openLightbox(src, alt) {
+  var lb = document.getElementById('lightbox');
+  var img = lb.querySelector('img');
+  img.src = src; img.alt = alt || '';
+  lb.classList.add('open');
+}
+function closeLightbox() { document.getElementById('lightbox').classList.remove('open'); }
+
+function iconSrc(c, size) {
+  if (!c.id) return c.flag;
+  return 'flags/' + (size === 'm' ? 'm/' : '') + c.id.toLowerCase() + '.png';
 }
 
 async function loadFromSheet() {
@@ -649,12 +692,13 @@ function buildList() {
   const ul = document.getElementById('country-list');
   ul.innerHTML = '';
   const cc = document.getElementById('ccount');
-  if (cc) cc.textContent = filtered.length + '개';
+  if (cc) cc.textContent = activeTagFilter ? `‘${activeTagFilter.value}’ ${filtered.length}곳 ·` : filtered.length + '개';
+  renderKwPanel();
   filtered.forEach((c, i) => {
     const div = document.createElement('div');
     div.className = 'country-item' + (i === currentIdx ? ' active' : '');
     div.innerHTML = `
-      <img class="ci-flag" src="${c.flag}" alt="" loading="lazy" onerror="this.style.display='none'">
+      <img class="ci-flag" src="${iconSrc(c)}" alt="" loading="lazy" onerror="this.style.display='none'">
       <span class="ci-name">${c.name}<small>${c.en}</small></span>
     `;
     div.onclick = () => selectCountry(i);
@@ -666,6 +710,9 @@ function selectCountry(idx) {
   if (idx < 0 || idx >= filtered.length) return;
   currentIdx = idx;
   document.querySelectorAll('.country-item').forEach((el, i) => {
+    el.classList.toggle('active', i === idx);
+  });
+  document.querySelectorAll('.kw-item').forEach((el, i) => {
     el.classList.toggle('active', i === idx);
   });
   const c = filtered[idx];
@@ -779,6 +826,7 @@ function compareBar(labelKo, valStr, krVal, fmt, unitName) {
   const cPct = Math.max(2, Math.round(v/maxV*100));
   let cmpText;
   if (ratio >= 1) cmpText = `남한의 약 <b>${ratio>=10?Math.round(ratio):ratio.toFixed(1)}배</b>`;
+  else if (ratio < 0.01) cmpText = `남한의 약 <b>${Math.round(1/ratio).toLocaleString('ko-KR')}분의 1</b>`;
   else cmpText = `남한의 약 <b>${(ratio).toFixed(2)}배</b> (${Math.round(1/ratio)}분의 1)`;
   return `<div class="compare-row">
     <div class="cmp-label"><span>${labelKo}</span><b>${fmt(v)}</b></div>
@@ -804,42 +852,43 @@ function renderPage(c) {
    .map(g => `<div class="greet-row"><span class="g-label">${g[0]}</span><span class="g-val">${g[1]}</span></div>`)
    .join('');
 
-  let anthemBlock = `<hr class="info-divider"><div class="info-section-title">국가 (國歌)</div>`;
-  anthemBlock += `<div class="anthem-name" style="display:flex;align-items:flex-start;gap:8px;flex-wrap:wrap;"><div style="flex:1;min-width:0;"><div class="title">${anthemTitleHtml(c)}</div><div class="sub">${c.anthem.sub || ''}</div></div>`;
-  const embedUrl = ytEmbedUrl(c.anthemYoutube);
-  if (!embedUrl) {
-    anthemBlock += `<a class="yt-btn-sm" href="${ytSearchUrl(c.en)}" target="_blank" rel="noopener"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1C24 15.9 24 12 24 12s0-3.9-.5-5.8zM9.7 15.5V8.5l6.3 3.5-6.3 3.5z"/></svg>듣기</a>`;
-  }
-  anthemBlock += `</div>`;
-  if (embedUrl) {
-    anthemBlock += `<div class="anthem-video"><iframe src="${embedUrl}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>`;
-  }
-
   const parts = [];
-  parts.push(`<div class="map-wrap"><iframe src="${mapUrl}" allowfullscreen loading="lazy"></iframe></div>`);
+  // 지도: 누를 때만 불러오기
+  let mapBox = `<div class="info-box"><div class="info-section-title">지도</div>`
+    + `<div class="map-wrap" style="border:0"><button class="lazy-btn" data-src="${mapUrl}" onclick="loadMap(this)">지도 불러오기</button></div>`;
   if (c.safetyUrl) {
-    parts.push(`<a class="safety-btn" href="${c.safetyUrl}" target="_blank" rel="noopener"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>외교부 해외안전여행 정보</a>`);
+    mapBox += `<a class="safety-btn" href="${c.safetyUrl}" target="_blank" rel="noopener"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>외교부 해외안전여행 정보</a>`;
   }
-  parts.push(anthemBlock);
+  parts.push(mapBox + `</div>`);
+
+  // 국가: 누를 때만 영상 불러오기
+  const embedUrl = ytEmbedUrl(c.anthemYoutube);
+  let anthemBox = `<div class="info-box"><div class="info-section-title">국가 (國歌)</div>`
+    + `<div class="anthem-name"><div class="title">${anthemTitleHtml(c)}</div><div class="sub">${c.anthem.sub || ''}</div></div>`;
+  if (embedUrl) {
+    anthemBox += `<div class="anthem-slot"><button class="lazy-btn yt" data-src="${embedUrl}&autoplay=1" onclick="loadAnthem(this)">▶ 국가 듣기</button></div>`;
+  } else {
+    anthemBox += `<a class="yt-btn-sm" href="${ytSearchUrl(c.en)}" target="_blank" rel="noopener">▶ 유튜브에서 찾기</a>`;
+  }
+  parts.push(anthemBox + `</div>`);
+
   if (c.language || greetHtml) {
-    let block = `<hr class="info-divider"><div class="info-section-title">언어</div>`;
+    let block = `<div class="info-box"><div class="info-section-title">언어와 인사</div>`;
     if (c.language) block += `<div class="info-line" style="margin-bottom:5px">${c.language}</div>`;
-    block += greetHtml;
+    block += greetHtml + `</div>`;
     parts.push(block);
   }
 
   const popBar = compareBar('인구', c.population, KR_POP, fmtPop, '이 나라');
   const areaBar = compareBar('면적', c.area, KR_AREA, fmtArea, '이 나라');
   if (popBar || areaBar) {
-    let block = `<hr class="info-divider"><div class="info-section-title">규모 (남한과 비교)</div>`;
+    let block = `<div class="info-box"><div class="info-section-title">규모 (남한과 비교)</div>`;
     block += popBar + areaBar;
-    if (c.popAreaSource) {
-      block += `<div class="src-note">출처: ${c.popAreaSource}</div>`;
-    }
-    parts.push(block);
+    if (c.popAreaSource) block += `<div class="src-note">출처: ${c.popAreaSource}</div>`;
+    parts.push(block + `</div>`);
   }
 
-  document.getElementById('col-info').innerHTML = parts.join('');
+  document.getElementById('info-grid').innerHTML = parts.join('');
   applyFlagBand(c);
 
   document.getElementById('tb-name').textContent = c.name;
@@ -866,49 +915,83 @@ function renderPage(c) {
   }
   document.getElementById('tb-summary').innerHTML = sumParts.join('');
 
-  document.getElementById('col-flag').innerHTML = `
-    <div class="col-header"><div class="col-icon">🏳️</div><span class="col-title">국기</span></div>
-    ${imgSkel(c.flag, 'flag-img', c.name + ' 국기')}
-    ${c.ready ? `<div class="col-desc">${c.flagDesc}</div>` : '<div class="coming-soon">해설 준비 중입니다</div>'}
-    ${c.flagWiki ? `<div class="source-line"><a href="${c.flagWiki}" target="_blank" rel="noopener">위키백과 원문 보기 ↗</a></div>` : ''}
-  `;
-
-  document.getElementById('col-emblem').innerHTML = `
-    <div class="col-header"><div class="col-icon">🔰</div><span class="col-title">국장</span></div>
-    <div class="emblem-wrap">${imgSkel(c.emblem, 'emblem-img', c.name + ' 국장')}</div>
-    ${c.ready ? `<div class="col-desc">${c.emblemDesc.replace(/\n\n/g,'<br><br>')}</div>` : '<div class="coming-soon">해설 준비 중입니다</div>'}
-    ${c.emblemWiki ? `<div class="source-line"><a href="${c.emblemWiki}" target="_blank" rel="noopener">위키백과 원문 보기 ↗</a></div>` : ''}
-  `;
-
-  document.getElementById('col-football').innerHTML = `
-    <div class="col-header"><div class="col-icon">⚽</div><span class="col-title">축구협회 및 연맹 엠블럼</span></div>
-    <div class="emblem-wrap">${imgSkel(c.football, 'emblem-img', c.name + ' 축구협회 및 연맹 엠블럼')}</div>
-    ${c.footballDesc ? `<div class="col-desc">${c.footballDesc.replace(/\n\n/g,'<br><br>')}</div>` : '<div class="coming-soon">축구협회 및 연맹 엠블럼 준비 중입니다</div>'}
-    ${c.footballWiki ? `<div class="source-line"><a href="${c.footballWiki}" target="_blank" rel="noopener">원문 보기 ↗</a></div>` : ''}
-  `;
+  document.getElementById('col-flag').innerHTML = symCard('국기', imgBox(c.flag, 'flag', c.name + ' 국기'),
+    c.ready ? c.flagDesc : '', '해설 준비 중입니다', c.flagWiki, '위키백과 원문 보기 ↗');
+  document.getElementById('col-emblem').innerHTML = symCard('국장', imgBox(c.emblem, 'emblem', c.name + ' 국장'),
+    c.ready ? c.emblemDesc : '', '해설 준비 중입니다', c.emblemWiki, '위키백과 원문 보기 ↗');
+  document.getElementById('col-football').innerHTML = symCard('축구협회·연맹 엠블럼', imgBox(c.football, 'football', c.name + ' 축구협회 엠블럼'),
+    c.footballDesc, '축구협회 및 연맹 엠블럼 준비 중입니다', c.footballWiki, '원문 보기 ↗');
 }
 
-function applyFilter(q, region) {
+function symCard(title, imgHtml, desc, emptyText, wiki, wikiLabel) {
+  let body = `<h3>${title}</h3>`;
+  if (desc) {
+    const long = desc.length > 140;
+    body += `<div class="col-desc${long ? ' clamp' : ''}">${desc.replace(/\n\n/g, '<br><br>')}</div>`;
+    if (long) body += `<button class="more-btn" onclick="toggleDesc(this)">해설 더 보기 ⌄</button>`;
+  } else {
+    body += `<div class="coming-soon">${emptyText}</div>`;
+  }
+  if (wiki) body += `<div class="source-line"><a href="${wiki}" target="_blank" rel="noopener">${wikiLabel}</a></div>`;
+  return imgHtml + `<div class="sym-body">${body}</div>`;
+}
+
+function toggleDesc(btn) {
+  const d = btn.previousElementSibling;
+  const open = d.classList.toggle('clamp') === false;
+  btn.textContent = open ? '접기 ⌃' : '해설 더 보기 ⌄';
+}
+
+function loadMap(btn) {
+  btn.parentNode.innerHTML = `<iframe src="${btn.dataset.src}" allowfullscreen></iframe>`;
+}
+function loadAnthem(btn) {
+  btn.parentNode.innerHTML = `<div class="anthem-video"><iframe src="${btn.dataset.src}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>`;
+}
+
+function renderKwPanel() {
+  const panel = document.getElementById('kw-panel');
+  if (!panel) return;
+  if (!activeTagFilter) { panel.hidden = true; return; }
+  panel.hidden = false;
+  document.getElementById('kw-grid').innerHTML = filtered.map((c, i) =>
+    `<button class="kw-item${i === currentIdx ? ' active' : ''}" onclick="selectCountry(${i})" title="${c.name}">`
+    + `<img src="${iconSrc(c, 'm')}" alt="${c.name} 국기" loading="lazy" onerror="this.src='${c.flag}'"><span>${c.name}</span></button>`
+  ).join('');
+}
+
+function clearKeyword() {
+  const code = filtered[currentIdx] && filtered[currentIdx].code;
+  activeTagFilter = null;
+  document.querySelectorAll('#tag-pills .tag-pill').forEach(b => b.classList.remove('active'));
+  applyFilter(document.getElementById('search').value.trim().toLowerCase(), currentRegion, code);
+}
+
+function applyFilter(q, region, keepCode) {
+  if (keepCode === undefined) keepCode = filtered[currentIdx] && filtered[currentIdx].code;
   filtered = COUNTRIES.filter(c => {
     const matchRegion = region === 'all' || c.region === region;
     const matchQ = !q || c.name.includes(q) || c.en.toLowerCase().includes(q);
     const matchTag = !activeTagFilter ||
       (activeTagFilter.type === 'symbol' && (c.tags||[]).includes(activeTagFilter.value)) ||
-      (activeTagFilter.type === 'color' && (c.colors||[]).includes(activeTagFilter.value));
+      (activeTagFilter.type === 'color' && (c.colors||[]).includes(activeTagFilter.value)) ||
+      (activeTagFilter.type === 'culture' && (c.cultureTags||[]).includes(activeTagFilter.value));
     return matchRegion && matchQ && matchTag;
   });
-  currentIdx = 0;
+  const keepIdx = keepCode ? filtered.findIndex(c => c.code === keepCode) : -1;
+  currentIdx = keepIdx >= 0 ? keepIdx : 0;
   buildList();
   const listEl = document.getElementById('country-list');
   if (listEl) listEl.scrollTop = 0;
   // 모바일에서 목록이 열려 있으면, 필터 후 자동 선택하지 않고 목록을 그대로 둠
   const mobileListOpen = document.getElementById('sidebar').classList.contains('list-open')
-    && window.matchMedia('(max-width: 860px)').matches;
+    && window.matchMedia('(max-width: 640px)').matches;
   if (mobileListOpen) {
     return;
   }
   if(filtered.length > 0) {
-    selectCountry(0);
+    selectCountry(currentIdx);
+    document.querySelectorAll('.country-item')[currentIdx]?.scrollIntoView({block:'nearest'});
   } else {
     document.getElementById('country-page').style.display = 'none';
     document.getElementById('welcome').style.display = 'flex';
@@ -999,17 +1082,6 @@ function toggleTagFilter(value, type, btn) {
 
 function ytSearchUrl(en) { return 'https://www.youtube.com/results?search_query=' + encodeURIComponent(en + ' national anthem official'); }
 
-function switchMobileTab(tab, btn) {
-  document.querySelectorAll('.mobile-tab-btn').forEach(b => b.classList.remove('active'));
-  btn.classList.add('active');
-  document.getElementById('col-info').classList.remove('mobile-active');
-  document.querySelectorAll('.content-col').forEach(c => c.classList.remove('mobile-active'));
-  if (tab === 'info') document.getElementById('col-info').classList.add('mobile-active');
-  else if (tab === 'flag') document.getElementById('col-flag').classList.add('mobile-active');
-  else if (tab === 'emblem') document.getElementById('col-emblem').classList.add('mobile-active');
-  else if (tab === 'football') document.getElementById('col-football').classList.add('mobile-active');
-}
-
 function filterByRegionTag(region) {
   // 상단 지역 태그 클릭 → 해당 지역 탭으로
   document.getElementById('search').value = '';
@@ -1034,18 +1106,8 @@ function filterByTagPill(value, type) {
 }
 
 function filterByCultureTag(tag) {
-  // 해당 컬처태그를 가진 나라만 필터 (지역·상징 필터 해제, 검색 비움)
-  document.getElementById('search').value = '';
-  currentRegion = 'all';
-  activeTagFilter = null;
-  document.querySelectorAll('.rtab').forEach(b => b.classList.toggle('active', b.dataset.region === 'all'));
-  document.querySelectorAll('#tag-pills .tag-pill').forEach(b => b.classList.remove('active'));
-  filtered = COUNTRIES.filter(c => (c.cultureTags||[]).includes(tag));
-  currentIdx = 0;
-  buildList();
-  const listEl = document.getElementById('country-list');
-  if (listEl) listEl.scrollTop = 0;
-  if (filtered.length > 0) selectCountry(0);
+  // 문화 태그도 같은 키워드 필터로 (지역·검색 해제)
+  filterByTagPill(tag, 'culture');
 }
 
 function selectRandom() {
@@ -1085,6 +1147,7 @@ window.addEventListener('hashchange', function() {
 });
 
 document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') { closeLightbox(); return; }
   if (['ArrowLeft','ArrowUp','ArrowRight','ArrowDown'].includes(e.key)) {
     if (document.activeElement.id === 'search') return;
     e.preventDefault();

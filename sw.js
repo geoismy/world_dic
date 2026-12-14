@@ -1,5 +1,5 @@
 // 세계 상징 사전 - Service Worker
-// Wikimedia Commons 이미지를 캐시해서 느린 인터넷에서도 빠르게 로드
+// 국기·국장 그림을 캐시해서 느린 인터넷에서도 빠르게 로드
 
 const CACHE = 'wsd-img-v1';
 
@@ -22,20 +22,20 @@ self.addEventListener('activate', function(event) {
 
 self.addEventListener('fetch', function(event) {
   var url = event.request.url;
-  // Wikimedia Commons 이미지만 캐시
-  if (url.indexOf('upload.wikimedia.org') === -1) return;
+  // Wikimedia 이미지와 사이트의 국기 아이콘만 캐시
+  var isWiki = url.indexOf('upload.wikimedia.org') !== -1;
+  var isFlag = url.indexOf('/flags/') !== -1 && url.slice(-4) === '.png';
+  if (!isWiki && !isFlag) return;
 
+  // 캐시 우선: 한 번 받은 그림은 다시 받지 않음 (느린 학교 인터넷용)
   event.respondWith(
     caches.open(CACHE).then(function(cache) {
       return cache.match(event.request).then(function(cached) {
-        // 캐시에 있으면 즉시 반환하면서 백그라운드에서 갱신
-        var netFetch = fetch(event.request).then(function(response) {
-          if (response.ok) cache.put(event.request, response.clone());
+        if (cached) return cached;
+        return fetch(event.request).then(function(response) {
+          if (response.ok || response.type === 'opaque') cache.put(event.request, response.clone());
           return response;
-        }).catch(function() {
-          return cached; // 네트워크 실패 → 캐시 폴백
         });
-        return cached || netFetch; // 캐시 없으면 네트워크 대기
       });
     })
   );
