@@ -267,9 +267,7 @@
   .sym-cards { display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start; }
   .sym-card { flex: 1 1 300px; min-width: 0; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; }
   .sym-img { position: relative; width: 100%; aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center; padding: 6%; }
-  .sym-img.flag { background: #eef3f7; }
-  .sym-img.emblem { background: #f4f1ea; }
-  .sym-img.football { background: #eef5ef; }
+  .sym-img { background: #ffffff; border-bottom: 1px solid var(--border); }
   .sym-img img { max-width: 100%; max-height: 100%; object-fit: contain; cursor: zoom-in; display: block; }
   .sym-img.flag img { border: 1px solid var(--border); }
   .sym-img.loading::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(255,255,255,0) 25%, rgba(255,255,255,.55) 50%, rgba(255,255,255,0) 75%); background-size: 200% 100%; animation: skel-shine 1.5s infinite; pointer-events: none; }
@@ -289,8 +287,11 @@
   .info-box .info-section-title { font-size: 11px; }
   .lazy-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; width: 100%; min-height: 96px; background: #dfeaf2; color: #2d4a60; border: 1px solid var(--border); border-radius: 6px; font-size: 14px; font-family: inherit; cursor: pointer; }
   .lazy-btn:hover { background: #d2e2ee; }
-  .lazy-btn.yt { min-height: 44px; width: auto; padding: 0 16px; background: #c00000; color: #fff; border: 0; margin-top: 8px; }
-  .lazy-btn.yt:hover { background: #a00000; }
+  .yt-thumb { position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; margin-top: 8px; padding: 0; border: 1px solid var(--border); border-radius: 6px; overflow: hidden; background: #111; cursor: pointer; }
+  .yt-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .yt-thumb .play { position: absolute; left: 50%; top: 50%; width: 68px; height: 48px; margin: -24px 0 0 -34px; background: rgba(204,0,0,.92); border-radius: 12px; display: flex; align-items: center; justify-content: center; transition: background .15s; }
+  .yt-thumb:hover .play { background: #ff0000; }
+  .yt-thumb .play::after { content: ''; border-style: solid; border-width: 11px 0 11px 18px; border-color: transparent transparent transparent #fff; margin-left: 4px; }
   #lightbox { position: fixed; inset: 0; z-index: 500; background: rgba(10,10,20,.88); display: none; align-items: center; justify-content: center; padding: 3vh 3vw; cursor: zoom-out; }
   #lightbox.open { display: flex; }
   #lightbox img { max-width: 100%; max-height: 100%; object-fit: contain; background: #fff; border-radius: 4px; }
@@ -866,7 +867,8 @@ function renderPage(c) {
   let anthemBox = `<div class="info-box"><div class="info-section-title">국가 (國歌)</div>`
     + `<div class="anthem-name"><div class="title">${anthemTitleHtml(c)}</div><div class="sub">${c.anthem.sub || ''}</div></div>`;
   if (embedUrl) {
-    anthemBox += `<div class="anthem-slot"><button class="lazy-btn yt" data-src="${embedUrl}&autoplay=1" onclick="loadAnthem(this)">▶ 국가 듣기</button></div>`;
+    const vid = embedUrl.split('/embed/')[1].split('?')[0];
+    anthemBox += `<div class="anthem-slot"><button class="yt-thumb" data-src="${embedUrl}&autoplay=1" onclick="loadAnthem(this)" aria-label="국가 영상 재생"><img src="https://i.ytimg.com/vi/${vid}/mqdefault.jpg" alt="" loading="lazy"><span class="play"></span></button></div>`;
   } else {
     anthemBox += `<a class="yt-btn-sm" href="${ytSearchUrl(c.en)}" target="_blank" rel="noopener">▶ 유튜브에서 찾기</a>`;
   }
