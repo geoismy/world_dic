@@ -278,7 +278,13 @@
   .sym-body { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 8px; }
   .sym-body h3 { font-size: 17px; font-weight: 700; color: var(--ink); }
   .sym-body .col-desc { font-size: 14px; line-height: 1.85; }
+  .mean-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 7px; }
+  .mean-list li { font-size: 14px; line-height: 1.7; padding-left: 10px; border-left: 3px solid #e4dbeb; color: var(--ink); }
+  .mean-list li b { display: block; font-size: 13px; color: #37003C; font-weight: 700; line-height: 1.5; }
+  .desc-label { margin-top: 6px; font-size: 12px; font-weight: 700; color: var(--ink-faint); letter-spacing: .04em; }
   .sym-body .col-desc.clamp { display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden; }
+  .sym-body .col-desc.after-mean { color: var(--ink-muted); }
+  .sym-body .col-desc.clamp.after-mean { -webkit-line-clamp: 3; }
   .more-btn { align-self: flex-start; background: transparent; color: #37003C; border: 1px solid #c9bcd3; border-radius: 6px; padding: 7px 12px; font-size: 13px; font-family: inherit; cursor: pointer; }
   .more-btn:hover { background: #f3eef6; }
   .sym-body .source-line { margin-top: 0; }
@@ -691,6 +697,7 @@ function csvToCountry(row) {
     anthem: { title: row.anthem_title || '', sub: row.anthem_sub || '' },
     anthemYoutube: row.anthem_youtube || '',
     anthemNote: row.anthem_note || '',
+    flagMeaning: row.flag_meaning || '', emblemMeaning: row.emblem_meaning || '', footballMeaning: row.football_meaning || '',
     lyrics: parseAnthemText(row.anthem_lyrics || ''),
     population: row.population || '',
     area: row.area || '',
@@ -1006,21 +1013,36 @@ function renderPage(c) {
 
 
   document.getElementById('col-flag').innerHTML = symCard('국기', imgBox(c.flag, 'flag', c.name + ' 국기'),
-    c.ready ? c.flagDesc : '', '해설 준비 중입니다', c.flagWiki, '위키백과 원문 보기 ↗');
+    c.ready ? c.flagDesc : '', '해설 준비 중입니다', c.flagWiki, '위키백과 원문 보기 ↗', c.flagMeaning);
   document.getElementById('col-emblem').innerHTML = symCard('국장', imgBox(c.emblem, 'emblem', c.name + ' 국장'),
-    c.ready ? c.emblemDesc : '', '해설 준비 중입니다', c.emblemWiki, '위키백과 원문 보기 ↗');
+    c.ready ? c.emblemDesc : '', '해설 준비 중입니다', c.emblemWiki, '위키백과 원문 보기 ↗', c.emblemMeaning);
   document.getElementById('col-football').innerHTML = symCard('축구협회·연맹 엠블럼', imgBox(c.football, 'football', c.name + ' 축구협회 엠블럼'),
-    c.footballDesc, '축구협회 및 연맹 엠블럼 준비 중입니다', c.footballWiki, '원문 보기 ↗');
+    c.footballDesc, '축구협회 및 연맹 엠블럼 준비 중입니다', c.footballWiki, '원문 보기 ↗', c.footballMeaning);
 }
 
-function symCard(title, imgHtml, desc, emptyText, wiki, wikiLabel) {
+function escHtml(t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+// '요소: 의미' 한 줄씩 → 풀이 목록
+function meaningList(text) {
+  const lines = String(text || '').split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+  if (!lines.length) return '';
+  return '<ul class="mean-list">' + lines.map(l => {
+    const i = l.indexOf(': ');
+    return i > 0 && i < 30
+      ? `<li><b>${escHtml(l.slice(0, i))}</b>${escHtml(l.slice(i + 2))}</li>`
+      : `<li>${escHtml(l)}</li>`;
+  }).join('') + '</ul>';
+}
+function symCard(title, imgHtml, desc, emptyText, wiki, wikiLabel, meaning) {
   let body = `<h3>${title}</h3>`;
+  const mean = meaningList(meaning);
+  if (mean) body += mean;
   if (desc) {
-    const long = desc.length > 140;
-    body += `<div class="col-desc${long ? ' clamp' : ''}">${desc.replace(/\n\n/g, '<br><br>')}</div>`;
+    if (mean) body += `<div class="desc-label">해설</div>`;
+    const long = desc.length > (mean ? 90 : 140);
+    body += `<div class="col-desc${long ? ' clamp' : ''}${mean ? ' after-mean' : ''}">${desc.replace(/\n\n/g, '<br><br>')}</div>`;
     if (long) body += `<button class="more-btn" onclick="toggleDesc(this)">해설 더 보기 ⌄</button>`;
   } else {
-    body += `<div class="coming-soon">${emptyText}</div>`;
+    if (!mean) body += `<div class="coming-soon">${emptyText}</div>`;
   }
   if (wiki) body += `<div class="source-line"><a href="${wiki}" target="_blank" rel="noopener">${wikiLabel}</a></div>`;
   return imgHtml + `<div class="sym-body">${body}</div>`;
