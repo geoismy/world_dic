@@ -1,6 +1,6 @@
 // 컬러링 지도(world-lo.json, Natural Earth)로 상징 사전용 위치 지도 데이터 만들기
 import fs from 'fs';
-import { geoEqualEarth, geoPath, geoGraticule } from 'd3-geo';
+import { geoMercator, geoPath, geoGraticule } from 'd3-geo';
 import * as topojson from 'topojson-client';
 import { presimplify, quantile, simplify } from 'topojson-simplify';
 
@@ -12,12 +12,14 @@ const H = db[0].map(s => s.trim());
 const rows = db.slice(1).map(r => Object.fromEntries(H.map((h, i) => [h, (r[i] || '').trim()])));
 
 const W = 1000;
-const proj = geoEqualEarth().fitWidth(W, { type: 'Sphere' });
+// 메르카토르: 가로 1000 = 경도 360°, 위도는 북위 84° ~ 남위 60° (남극 제외)
+const LAT_N = 84, LAT_S = -60;
+const proj = geoMercator().scale(W / (2 * Math.PI)).translate([W / 2, 0]);
+const yN = proj([0, LAT_N])[1], yS = proj([0, LAT_S])[1];
+proj.translate([W / 2, -yN]);
+const Hh = Math.round(yS - yN);
+proj.clipExtent([[0, 0], [W, Hh]]);
 const path = geoPath(proj);
-const [[, y0], [, y1]] = path.bounds({ type: 'Sphere' });
-const Hh = Math.ceil(y1 - y0);
-proj.translate([proj.translate()[0], proj.translate()[1] - y0]);
-
 const r1 = s => s.replace(/(\d+\.\d)\d+/g, '$1');
 const feats = topojson.feature(topo, topo.objects.countries).features;
 const shapes = {};
@@ -37,8 +39,8 @@ for (const f of feats) {
   const b = path.bounds(best);
   boxes[f.id] = b.flat().map(v => Math.round(v * 10) / 10);
 }
-const sphere = r1(path({ type: 'Sphere' }));
-const grat = r1(path(geoGraticule().step([30, 30])()));
+const sphere = `M0,0H${W}V${Hh}H0Z`;
+const grat = r1(path(geoGraticule().step([30, 30]).extent([[-180, LAT_S], [180, LAT_N + 0.01]])()));
 
 // 사전의 나라 id → 지도 id
 const ALIAS = { XKX: 'KOS', ESH: 'SAH', SSD: 'SDS', PSE: 'PSX', 'CN-XZ': 'CHN' };

@@ -298,8 +298,10 @@
   .m-land.parent { fill: #fbd5d5; }
   .m-dot { fill: #f94144; stroke: #fff; stroke-width: 1.5px; vector-effect: non-scaling-stroke; }
   .m-ring { fill: none; stroke: #f94144; stroke-width: 2px; vector-effect: non-scaling-stroke; opacity: .7; }
-  .map-more { display: inline-block; margin-top: 8px; font-size: 12px; color: var(--accent); text-decoration: none; }
+  .map-links { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 8px; }
+  .map-more { display: inline-block; font-size: 12px; color: var(--accent); text-decoration: none; }
   .map-more:hover { text-decoration: underline; }
+  .anthem-note { font-size: 13px; line-height: 1.7; color: var(--ink); margin: -4px 0 4px; word-break: keep-all; }
   .lyrics-box { grid-column: 1 / -1; }
   .lyr-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px 28px; }
   .lyr { font-size: 15px; line-height: 1.8; color: var(--ink); }
@@ -629,6 +631,7 @@ function csvToCountry(row) {
     footballDesc: row.football_desc || '', footballWiki: row.football_wiki || '',
     anthem: { title: row.anthem_title || '', sub: row.anthem_sub || '' },
     anthemYoutube: row.anthem_youtube || '',
+    anthemNote: row.anthem_note || '',
     lyrics: parseAnthemText(row.anthem_lyrics || ''),
     population: row.population || '',
     area: row.area || '',
@@ -820,6 +823,7 @@ function applyFlagBand(c) {
   band.style.background = `linear-gradient(90deg, ${stops})`;
 }
 
+const SHOW_LYRICS = false; // 국가 가사는 시트에만 두고 화면에는 보이지 않음
 const KR_POP = 51.7e6;
 const KR_AREA = 100210;
 
@@ -884,7 +888,8 @@ function renderPage(c) {
   let mapBox = `<div class="info-box map-box"><div class="map-head"><span class="info-section-title">위치</span>`
     + `<span class="map-btns"><button class="map-zoom${mapWorld ? '' : ' on'}" onclick="setMapWorld(false)">가까이</button><button class="map-zoom${mapWorld ? ' on' : ''}" onclick="setMapWorld(true)">세계</button></span></div>`
     + `<div id="loc-map" class="loc-map"></div>`
-    + `<a class="map-more" href="https://www.google.com/maps/search/${mapQuery}" target="_blank" rel="noopener">구글 지도에서 자세히 보기 ↗</a>`;
+    + `<div class="map-links"><a class="map-more" href="https://geois.my/worldmap" target="_blank" rel="noopener">geois.my/worldmap에서 보기 ↗</a>`
+    + `<a class="map-more" href="https://www.google.com/maps/search/${mapQuery}" target="_blank" rel="noopener">구글 지도에서 보기 ↗</a></div>`;
   if (c.safetyUrl) {
     mapBox += `<a class="safety-btn" href="${c.safetyUrl}" target="_blank" rel="noopener"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>외교부 해외안전여행 정보</a>`;
   }
@@ -893,7 +898,8 @@ function renderPage(c) {
   // 국가: 누를 때만 영상 불러오기
   const embedUrl = ytEmbedUrl(c.anthemYoutube);
   let anthemBox = `<div class="info-box"><div class="info-section-title">국가 (國歌)</div>`
-    + `<div class="anthem-name"><div class="title">${anthemTitleHtml(c)}</div><div class="sub">${c.anthem.sub || ''}</div></div>`;
+    + `<div class="anthem-name"><div class="title">${anthemTitleHtml(c)}</div><div class="sub">${c.anthem.sub || ''}</div></div>`
+    + (c.anthemNote ? `<div class="anthem-note">${c.anthemNote}</div>` : '');
   if (embedUrl) {
     const vid = embedUrl.split('/embed/')[1].split('?')[0];
     anthemBox += `<div class="anthem-slot"><button class="yt-thumb" data-src="${embedUrl}&autoplay=1" onclick="loadAnthem(this)" aria-label="국가 영상 재생"><img src="https://i.ytimg.com/vi/${vid}/mqdefault.jpg" alt="" loading="lazy"><span class="play"></span></button></div>`;
@@ -902,7 +908,7 @@ function renderPage(c) {
   }
   parts.push(anthemBox + `</div>`);
 
-  if (c.lyrics) {
+  if (SHOW_LYRICS && c.lyrics) {
     const verseHtml = (blk) => blk.verses.map(v =>
       (v.title ? `<div class="lyr-v">${v.title}</div>` : '') + v.lines.map(l => `<div>${l}</div>`).join('')).join('');
     let lb = `<div class="info-box lyrics-box"><div class="info-section-title">국가 가사</div><div class="lyr-cols">`;
@@ -986,7 +992,7 @@ function toggleDesc(btn) {
 // ── 위치 지도 (컬러링 지도 데이터) ──
 let WORLD = null, worldP = null, mapSvg = null, mapWorld = false, mapCur = null;
 function loadWorld() {
-  if (!worldP) worldP = fetch('map/world-map.json?v=2').then(r => r.json()).then(d => { WORLD = d; buildMapSvg(); return d; });
+  if (!worldP) worldP = fetch('map/world-map.json?v=3').then(r => r.json()).then(d => { WORLD = d; buildMapSvg(); return d; });
   return worldP;
 }
 function buildMapSvg() {
