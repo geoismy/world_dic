@@ -1,0 +1,222 @@
+id,iso2,code,name_ko,name_en_official,name_en_common,name_local,kind,parent_id,un_member,continent,subregion,region_dic,capital_ko,capital_en,center_lat,center_lng,currency_codes,tld
+GHA,GH,gh,가나,Republic of Ghana,Ghana,Republic of Ghana,주권국가,,TRUE,아프리카,서아프리카,아프리카,아크라,Accra,8,-2,GHS,.gh
+GAB,GA,ga,가봉,Gabonese Republic,Gabon,République gabonaise,주권국가,,TRUE,아프리카,중앙아프리카,아프리카,리브르빌,Libreville,-1,11.75,XAF,.ga
+GUY,GY,gy,가이아나,Co-operative Republic of Guyana,Guyana,Co-operative Republic of Guyana,주권국가,,TRUE,아메리카,남아메리카,아메리카,조지타운,Georgetown,5,-59,GYD,.gy
+ES-GA,,gal,갈리시아,Galicia,,Galicia,국가 구성 지역,ESP,FALSE,유럽,남유럽,FIFA 비회원·지역대표,산티아고데콤포스텔라,,,,,
+GMB,GM,gm,감비아,Republic of The Gambia,Gambia,Republic of The Gambia,주권국가,,TRUE,아프리카,서아프리카,아프리카,반줄,Banjul,13.46666666,-16.56666666,GMD,.gm
+GTM,GT,gt,과테말라,Republic of Guatemala,Guatemala,República de Guatemala,주권국가,,TRUE,아메리카,중앙아메리카,아메리카,과테말라시티,Guatemala City,15.5,-90.25,GTQ,.gt
+GUM,GU,gu,괌,Guam,Guam,Guåhan,속령·자치령,USA,FALSE,오세아니아,미크로네시아,오세아니아,하갓냐,Hagåtña,13.46666666,144.78333333,USD,.gu
+GRD,GD,gd,그레나다,Grenada,Grenada,Grenada,주권국가,,TRUE,아메리카,카리브,아메리카,세인트조지스,St. George's,12.11666666,-61.66666666,XCD,.gd
+GRC,GR,gr,그리스,Hellenic Republic,Greece,Ελληνική Δημοκρατία,주권국가,,TRUE,유럽,남유럽,유럽,아테네,Athens,39,22,EUR,.gr
+GRL,GL,grl,그린란드,Greenland,Greenland,Kalaallit Nunaat,속령·자치령,DNK,FALSE,아메리카,북아메리카,FIFA 비회원·지역대표,누크,Nuuk,72,-40,DKK,.gl
+GIN,GN,gn,기니,Republic of Guinea,Guinea,République de Guinée,주권국가,,TRUE,아프리카,서아프리카,아프리카,코나크리,Conakry,11,-10,GNF,.gn
+GNB,GW,gw,기니비사우,Republic of Guinea-Bissau,Guinea-Bissau,República da Guiné-Bissau,주권국가,,TRUE,아프리카,서아프리카,아프리카,비사우,Bissau,12,-15,XOF,.gw
+NAM,NA,na,나미비아,Republic of Namibia,Namibia,Republic of Namibia,주권국가,,TRUE,아프리카,남아프리카,아프리카,빈트후크,Windhoek,-22,17,"NAD, ZAR",.na
+NRU,NR,nr,나우루,Republic of Nauru,Nauru,Repubrikin Naoero,주권국가,,TRUE,오세아니아,미크로네시아,오세아니아,"(공식 수도 없음, 야렌에 정부)",Yaren,-0.53333333,166.91666666,AUD,.nr
+NGA,NG,ng,나이지리아,Federal Republic of Nigeria,Nigeria,Federal Republic of Nigeria,주권국가,,TRUE,아프리카,서아프리카,아프리카,아부자,Abuja,10,8,NGN,.ng
+SSD,SS,ss,남수단,Republic of South Sudan,South Sudan,Republic of South Sudan,주권국가,,TRUE,아프리카,중앙아프리카,아프리카,주바,Juba,7,30,SSP,.ss
+ZAF,ZA,za,남아프리카공화국,Republic of South Africa,South Africa,Republic of South Africa,주권국가,,TRUE,아프리카,남아프리카,아프리카,프리토리아,"Pretoria, Bloemfontein, Cape Town",-29,24,ZAR,.za
+NLD,NL,nl,네덜란드,Kingdom of the Netherlands,Netherlands,Koninkrijk der Nederlanden,주권국가,,TRUE,유럽,서유럽,유럽,암스테르담,Amsterdam,52.5,5.75,EUR,.nl
+NPL,NP,np,네팔,Federal Democratic Republic of Nepal,Nepal,सङ्घीय लोकतान्त्रिक गणतन्त्र नेपाल,주권국가,,TRUE,아시아,남아시아,아시아,카트만두,Kathmandu,28,84,NPR,.np
+NOR,NO,no,노르웨이,Kingdom of Norway,Norway,Kongeriket Norge,주권국가,,TRUE,유럽,북유럽,유럽,오슬로,Oslo,62,10,NOK,.no
+NZL,NZ,nz,뉴질랜드,New Zealand,New Zealand,Aotearoa New Zealand,주권국가,,TRUE,오세아니아,오스트레일리아·뉴질랜드,오세아니아,웰링턴,Wellington,-41,174,NZD,.nz
+NCL,NC,nc,뉴칼레도니아,New Caledonia,New Caledonia,Nouvelle-Calédonie,속령·자치령,FRA,FALSE,오세아니아,멜라네시아,오세아니아,누메아,Nouméa,-21.5,165.5,XPF,.nc
+NER,NE,ne,니제르,Republic of the Niger,Niger,République du Niger,주권국가,,TRUE,아프리카,서아프리카,아프리카,니아메,Niamey,16,8,XOF,.ne
+NIC,NI,ni,니카라과,Republic of Nicaragua,Nicaragua,República de Nicaragua,주권국가,,TRUE,아메리카,중앙아메리카,아메리카,마나과,Managua,13,-85,NIO,.ni
+TWN,TW,tw,대만,Taiwan (Chinese Taipei),Taiwan,臺灣 / 中華民國,부분 승인 국가,,FALSE,아시아,동아시아,아시아,타이베이,Taipei,23.5,121,TWD,".tw, .台灣, .台湾"
+KOR,KR,kr,대한민국,Republic of Korea,South Korea,대한민국,주권국가,,TRUE,아시아,동아시아,아시아,서울,Seoul,37,127.5,KRW,".kr, .한국"
+DNK,DK,dk,덴마크,Kingdom of Denmark,Denmark,Kongeriget Danmark,주권국가,,TRUE,유럽,북유럽,유럽,코펜하겐,Copenhagen,56,10,DKK,.dk
+DOM,DO,do,도미니카공화국,Dominican Republic,Dominican Republic,República Dominicana,주권국가,,TRUE,아메리카,카리브,아메리카,산토도밍고,Santo Domingo,19,-70.66666666,DOP,.do
+DMA,DM,dm,도미니카연방,Commonwealth of Dominica,Dominica,Commonwealth of Dominica,주권국가,,TRUE,아메리카,카리브,아메리카,로조,Roseau,15.41666666,-61.33333333,XCD,.dm
+DEU,DE,de,독일,Federal Republic of Germany,Germany,Bundesrepublik Deutschland,주권국가,,TRUE,유럽,서유럽,유럽,베를린,Berlin,51,9,EUR,.de
+TLS,TL,tl,동티모르,Democratic Republic of Timor-Leste,Timor-Leste,República Democrática de Timor-Leste,주권국가,,TRUE,아시아,동남아시아,아시아,딜리,Dili,-8.83333333,125.91666666,USD,.tl
+LAO,LA,la,라오스,Lao People's Democratic Republic,Laos,ສาທາລະນະລັດ ປະຊาທິປະໄຕ ປະຊາຊົນລາວ,주권국가,,TRUE,아시아,동남아시아,아시아,비엔티안,Vientiane,18,105,LAK,.la
+LBR,LR,lr,라이베리아,Republic of Liberia,Liberia,Republic of Liberia,주권국가,,TRUE,아프리카,서아프리카,아프리카,몬로비아,Monrovia,6.5,-9.5,LRD,.lr
+LVA,LV,lv,라트비아,Republic of Latvia,Latvia,Latvijas Republika,주권국가,,TRUE,유럽,북유럽,유럽,리가,Riga,57,25,EUR,.lv
+RUS,RU,ru,러시아,Russian Federation,Russia,Российская Федерация,주권국가,,TRUE,유럽,동유럽,유럽,모스크바,Moscow,60,100,RUB,".ru, .su, .рф"
+LBN,LB,lb,레바논,Republic of Lebanon,Lebanon,الجمهورية اللبنانية,주권국가,,TRUE,아시아,서아시아,아시아,베이루트,Beirut,33.83333333,35.83333333,LBP,.lb
+LSO,LS,ls,레소토,Kingdom of Lesotho,Lesotho,Kingdom of Lesotho,주권국가,,TRUE,아프리카,남아프리카,아프리카,마세루,Maseru,-29.5,28.5,"LSL, ZAR",.ls
+ROU,RO,ro,루마니아,Romania,Romania,România,주권국가,,TRUE,유럽,남동유럽,유럽,부쿠레슈티,Bucharest,46,25,RON,.ro
+LUX,LU,lu,룩셈부르크,Grand Duchy of Luxembourg,Luxembourg,Groussherzogtum Lëtzebuerg,주권국가,,TRUE,유럽,서유럽,유럽,룩셈부르크,Luxembourg,49.75,6.16666666,EUR,.lu
+RWA,RW,rw,르완다,Republic of Rwanda,Rwanda,Repubulika yu Rwanda,주권국가,,TRUE,아프리카,동아프리카,아프리카,키갈리,Kigali,-2,30,RWF,.rw
+LBY,LY,ly,리비아,State of Libya,Libya,دولة ليبيا,주권국가,,TRUE,아프리카,북아프리카,아프리카,트리폴리,Tripoli,25,17,LYD,.ly
+LTU,LT,lt,리투아니아,Republic of Lithuania,Lithuania,Lietuvos Respublika,주권국가,,TRUE,유럽,북유럽,유럽,빌뉴스,Vilnius,56,24,EUR,.lt
+LIE,LI,li,리히텐슈타인,Principality of Liechtenstein,Liechtenstein,Fürstentum Liechtenstein,주권국가,,TRUE,유럽,서유럽,유럽,파두츠,Vaduz,47.26666666,9.53333333,CHF,.li
+MDG,MG,mg,마다가스카르,Republic of Madagascar,Madagascar,Repoblikan i Madagasikara,주권국가,,TRUE,아프리카,동아프리카,아프리카,안타나나리보,Antananarivo,-20,47,MGA,.mg
+MHL,MH,mh,마셜제도,Republic of the Marshall Islands,Marshall Islands,Aolepān Aorōkin Ṃajeḷ,주권국가,,TRUE,오세아니아,미크로네시아,오세아니아,마주로,Majuro,9,168,USD,.mh
+MAC,MO,mo,마카오,Macau,Macau,澳門,특별행정구,CHN,FALSE,아시아,동아시아,아시아,(없음 · 특별행정구),,22.16666666,113.55,MOP,.mo
+MWI,MW,mw,말라위,Republic of Malawi,Malawi,Republic of Malawi,주권국가,,TRUE,아프리카,동아프리카,아프리카,릴롱궤,Lilongwe,-13.5,34,MWK,.mw
+MYS,MY,my,말레이시아,Malaysia,Malaysia,Malaysia,주권국가,,TRUE,아시아,동남아시아,아시아,쿠알라룸푸르,Kuala Lumpur,2.5,112.5,MYR,.my
+MLI,ML,ml,말리,Republic of Mali,Mali,République du Mali,주권국가,,TRUE,아프리카,서아프리카,아프리카,바마코,Bamako,17,-4,XOF,.ml
+MEX,MX,mx,멕시코,United Mexican States,Mexico,Estados Unidos Mexicanos,주권국가,,TRUE,아메리카,북아메리카,아메리카,멕시코시티,Mexico City,23,-102,MXN,.mx
+MCO,MC,mc,모나코,Principality of Monaco,Monaco,Principauté de Monaco,주권국가,,TRUE,유럽,서유럽,유럽,모나코 (도시국가),Monaco,43.73333333,7.4,EUR,.mc
+MAR,MA,ma,모로코,Kingdom of Morocco,Morocco,المملكة المغربية,주권국가,,TRUE,아프리카,북아프리카,아프리카,라바트,Rabat,32,-5,MAD,".ma, المغرب."
+MUS,MU,mu,모리셔스,Republic of Mauritius,Mauritius,Republic of Mauritius,주권국가,,TRUE,아프리카,동아프리카,아프리카,포트루이스,Port Louis,-20.28333333,57.55,MUR,.mu
+MRT,MR,mr,모리타니,Islamic Republic of Mauritania,Mauritania,الجمهورية الإسلامية الموريتانية,주권국가,,TRUE,아프리카,서아프리카,아프리카,누악쇼트,Nouakchott,20,-12,MRU,.mr
+MOZ,MZ,mz,모잠비크,Republic of Mozambique,Mozambique,República de Moçambique,주권국가,,TRUE,아프리카,동아프리카,아프리카,마푸투,Maputo,-18.25,35,MZN,.mz
+MNE,ME,me,몬테네그로,Montenegro,Montenegro,Crna Gora,주권국가,,TRUE,유럽,남동유럽,유럽,포드고리차,Podgorica,42.5,19.3,EUR,.me
+MDA,MD,md,몰도바,Republic of Moldova,Moldova,Republica Moldova,주권국가,,TRUE,유럽,동유럽,유럽,키시너우,Chișinău,47,29,MDL,.md
+MDV,MV,mv,몰디브,Republic of Maldives,Maldives,ދިވެހިރާއްޖޭގެ ޖުމްހޫރިއްޔާ,주권국가,,TRUE,아시아,남아시아,아시아,말레,Malé,3.25,73,MVR,.mv
+MLT,MT,mt,몰타,Republic of Malta,Malta,Repubblika ta' Malta,주권국가,,TRUE,유럽,남유럽,유럽,발레타,Valletta,35.83333333,14.58333333,EUR,.mt
+MNG,MN,mn,몽골,Mongolia,Mongolia,Монгол Улс,주권국가,,TRUE,아시아,동아시아,아시아,울란바토르,Ulan Bator,46,105,MNT,.mn
+USA,US,us,미국,United States of America,United States,United States of America,주권국가,,TRUE,아메리카,북아메리카,아메리카,워싱턴 D.C.,Washington D.C.,38,-97,USD,.us
+ASM,AS,as,미국령사모아,American Samoa,American Samoa,Amerika Sāmoa,속령·자치령,USA,FALSE,오세아니아,폴리네시아,오세아니아,파고파고,Pago Pago,-14.33333333,-170,USD,.as
+MMR,MM,mm,미얀마,Republic of the Union of Myanmar,Myanmar,ပြည်ထောင်စု သမ္မတ မြန်မာနိုင်ငံတော်,주권국가,,TRUE,아시아,동남아시아,아시아,네피도,Naypyidaw,22,98,MMK,.mm
+FSM,FM,fm,미크로네시아연방,Federated States of Micronesia,Micronesia,Federated States of Micronesia,주권국가,,TRUE,오세아니아,미크로네시아,오세아니아,팔리키르,Palikir,6.91666666,158.25,,.fm
+VUT,VU,vu,바누아투,Republic of Vanuatu,Vanuatu,Ripablik blong Vanuatu,주권국가,,TRUE,오세아니아,멜라네시아,오세아니아,포트빌라,Port Vila,-16,167,VUV,.vu
+BHR,BH,bh,바레인,Kingdom of Bahrain,Bahrain,مملكة البحرين,주권국가,,TRUE,아시아,서아시아,아시아,마나마,Manama,26,50.55,BHD,.bh
+BRB,BB,bb,바베이도스,Barbados,Barbados,Barbados,주권국가,,TRUE,아메리카,카리브,아메리카,브리지타운,Bridgetown,13.16666666,-59.53333333,BBD,.bb
+ES-PV,,eus,바스크,Basque Country,,Euskal Herria,국가 구성 지역,ESP,FALSE,유럽,남유럽,FIFA 비회원·지역대표,빌바오,,,,,
+VAT,VA,va,바티칸,Vatican City State,Vatican City,Status Civitatis Vaticanae,주권국가,,TRUE,유럽,남유럽,유럽,바티칸 (도시국가),Vatican City,41.9,12.45,EUR,.va
+BHS,BS,bs,바하마,Commonwealth of The Bahamas,Bahamas,Commonwealth of The Bahamas,주권국가,,TRUE,아메리카,카리브,아메리카,나소,Nassau,24.25,-76,"BSD, USD",.bs
+BGD,BD,bd,방글라데시,People's Republic of Bangladesh,Bangladesh,গণপ্রজাতন্ত্রী বাংলাদেশ,주권국가,,TRUE,아시아,남아시아,아시아,다카,Dhaka,24,90,BDT,.bd
+BMU,BM,bm,버뮤다,Bermuda,Bermuda,Bermuda,속령·자치령,GBR,FALSE,아메리카,북아메리카,아메리카,해밀턴,Hamilton,32.33333333,-64.75,BMD,.bm
+BEN,BJ,bj,베냉,Republic of Benin,Benin,République du Bénin,주권국가,,TRUE,아프리카,서아프리카,아프리카,포르토노보,Porto-Novo,9.5,2.25,XOF,.bj
+VEN,VE,ve,베네수엘라,Bolivarian Republic of Venezuela,Venezuela,República Bolivariana de Venezuela,주권국가,,TRUE,아메리카,남아메리카,아메리카,카라카스,Caracas,8,-66,VES,.ve
+VNM,VN,vn,베트남,Socialist Republic of Vietnam,Vietnam,Cộng hòa Xã hội chủ nghĩa Việt Nam,주권국가,,TRUE,아시아,동남아시아,아시아,하노이,Hanoi,16.16666666,107.83333333,VND,.vn
+BEL,BE,be,벨기에,Kingdom of Belgium,Belgium,Koninkrijk België,주권국가,,TRUE,유럽,서유럽,유럽,브뤼셀,Brussels,50.83333333,4,EUR,.be
+BLR,BY,by,벨라루스,Republic of Belarus,Belarus,Рэспубліка Беларусь,주권국가,,TRUE,유럽,동유럽,유럽,민스크,Minsk,53,28,BYN,.by
+BLZ,BZ,bz,벨리즈,Belize,Belize,Belize,주권국가,,TRUE,아메리카,중앙아메리카,아메리카,벨모판,Belmopan,17.25,-88.75,BZD,.bz
+BIH,BA,ba,보스니아헤르체고비나,Bosnia and Herzegovina,Bosnia and Herzegovina,Bosna i Hercegovina,주권국가,,TRUE,유럽,남동유럽,유럽,사라예보,Sarajevo,44,18,BAM,.ba
+BWA,BW,bw,보츠와나,Republic of Botswana,Botswana,Lefatshe la Botswana,주권국가,,TRUE,아프리카,남아프리카,아프리카,가보로네,Gaborone,-22,24,BWP,.bw
+BOL,BO,bo,볼리비아,Plurinational State of Bolivia,Bolivia,Estado Plurinacional de Bolivia,주권국가,,TRUE,아메리카,남아메리카,아메리카,"수크레(헌법상), 라파스(행정)",Sucre,-17,-65,BOB,.bo
+BDI,BI,bi,부룬디,Republic of Burundi,Burundi,Republika yu Burundi,주권국가,,TRUE,아프리카,동아프리카,아프리카,기테가,Gitega,-3.5,30,BIF,.bi
+BFA,BF,bf,부르키나파소,Burkina Faso,Burkina Faso,Burkina Faso,주권국가,,TRUE,아프리카,서아프리카,아프리카,와가두구,Ouagadougou,13,-2,XOF,.bf
+BTN,BT,bt,부탄,Kingdom of Bhutan,Bhutan,འབྲུག་ཡུལ་,주권국가,,TRUE,아시아,남아시아,아시아,팀부,Thimphu,27.5,90.5,"BTN, INR",.bt
+MKD,MK,mk,북마케도니아,Republic of North Macedonia,North Macedonia,Република Северна Македонија,주권국가,,TRUE,유럽,남동유럽,유럽,스코페,Skopje,41.83333333,22,MKD,.mk
+GB-NIR,,gb-nir,북아일랜드,Northern Ireland,,Northern Ireland,국가 구성 지역,GBR,FALSE,유럽,북유럽,유럽,벨파스트,,,,,
+PRK,KP,kp,북한,Democratic People's Republic of Korea,North Korea,조선민주주의인민공화국,주권국가,,TRUE,아시아,동아시아,아시아,평양,Pyongyang,40,127,KPW,.kp
+BGR,BG,bg,불가리아,Republic of Bulgaria,Bulgaria,Република България,주권국가,,TRUE,유럽,남동유럽,유럽,소피아,Sofia,43,25,BGN,.bg
+BRA,BR,br,브라질,Federative Republic of Brazil,Brazil,República Federativa do Brasil,주권국가,,TRUE,아메리카,남아메리카,아메리카,브라질리아,Brasília,-10,-55,BRL,.br
+BRN,BN,bn,브루나이,Brunei Darussalam,Brunei,Negara Brunei Darussalam,주권국가,,TRUE,아시아,동남아시아,아시아,반다르스리브가완,Bandar Seri Begawan,4.5,114.66666666,"BND, SGD",.bn
+WSM,WS,ws,사모아,Independent State of Samoa,Samoa,Malo Saʻoloto Tutoʻatasi o Samoa,주권국가,,TRUE,오세아니아,폴리네시아,오세아니아,아피아,Apia,-13.58333333,-172.33333333,WST,.ws
+SAU,SA,sa,사우디아라비아,Kingdom of Saudi Arabia,Saudi Arabia,المملكة العربية السعودية,주권국가,,TRUE,아시아,서아시아,아시아,리야드,Riyadh,25,45,SAR,".sa, .السعودية"
+SMR,SM,sm,산마리노,Republic of San Marino,San Marino,Repubblica di San Marino,주권국가,,TRUE,유럽,남유럽,유럽,산마리노,City of San Marino,43.76666666,12.41666666,EUR,.sm
+STP,ST,st,상투메프린시페,São Tomé and Príncipe,São Tomé and Príncipe,São Tomé e Príncipe,주권국가,,TRUE,아프리카,중앙아프리카,아프리카,상투메,São Tomé,1,7,STN,.st
+ESH,EH,esh,서사하라,Western Sahara (SADR),Western Sahara,الصحراء الغربية,분쟁 지역,,FALSE,아프리카,북아프리카,FIFA 비회원·지역대표,엘아이운 (실효지배 분쟁),El Aaiún,24.5,-13,"DZD, MAD, MRU",.eh
+SEN,SN,sn,세네갈,Republic of Senegal,Senegal,République du Sénégal,주권국가,,TRUE,아프리카,서아프리카,아프리카,다카르,Dakar,14,-14,XOF,.sn
+SRB,RS,rs,세르비아,Republic of Serbia,Serbia,Република Србија,주권국가,,TRUE,유럽,남동유럽,유럽,베오그라드,Belgrade,44,21,RSD,".rs, .срб"
+SYC,SC,sc,세이셸,Republic of Seychelles,Seychelles,Repiblik Sesel,주권국가,,TRUE,아프리카,동아프리카,아프리카,빅토리아,Victoria,-4.58333333,55.66666666,SCR,.sc
+LCA,LC,lc,세인트루시아,Saint Lucia,Saint Lucia,Saint Lucia,주권국가,,TRUE,아메리카,카리브,아메리카,캐스트리스,Castries,13.88333333,-60.96666666,XCD,.lc
+VCT,VC,vc,세인트빈센트그레나딘,Saint Vincent and the Grenadines,Saint Vincent and the Grenadines,Saint Vincent and the Grenadines,주권국가,,TRUE,아메리카,카리브,아메리카,킹스타운,Kingstown,13.25,-61.2,XCD,.vc
+KNA,KN,kn,세인트키츠네비스,Federation of Saint Kitts and Nevis,Saint Kitts and Nevis,Federation of Saint Christopher and Nevis,주권국가,,TRUE,아메리카,카리브,아메리카,바스테르,Basseterre,17.33333333,-62.75,XCD,.kn
+SOM,SO,so,소말리아,Federal Republic of Somalia,Somalia,Jamhuuriyadda Federaalka Soomaaliya,주권국가,,TRUE,아프리카,동아프리카,아프리카,모가디슈,Mogadishu,10,49,SOS,.so
+SLB,SB,sb,솔로몬제도,Solomon Islands,Solomon Islands,Solomon Islands,주권국가,,TRUE,오세아니아,멜라네시아,오세아니아,호니아라,Honiara,-8,159,SBD,.sb
+SDN,SD,sd,수단,Republic of the Sudan,Sudan,جمهورية السودان,주권국가,,TRUE,아프리카,북아프리카,아프리카,하르툼,Khartoum,15,30,SDG,.sd
+SUR,SR,sr,수리남,Republic of Suriname,Suriname,Republiek Suriname,주권국가,,TRUE,아메리카,남아메리카,아메리카,파라마리보,Paramaribo,4,-56,SRD,.sr
+LKA,LK,lk,스리랑카,Democratic Socialist Republic of Sri Lanka,Sri Lanka,ශ්‍රී ලංකා,주권국가,,TRUE,아시아,남아시아,아시아,스리자야와르데네푸라코테,Colombo,7,81,LKR,".lk, .இலங்கை, .ලංකා"
+SWE,SE,se,스웨덴,Kingdom of Sweden,Sweden,Konungariket Sverige,주권국가,,TRUE,유럽,북유럽,유럽,스톡홀름,Stockholm,62,15,SEK,.se
+CHE,CH,ch,스위스,Swiss Confederation,Switzerland,Confoederatio Helvetica,주권국가,,TRUE,유럽,서유럽,유럽,베른,Bern,47,8,CHF,.ch
+GB-SCT,,gb-sct,스코틀랜드,Scotland,,Scotland / Alba,국가 구성 지역,GBR,FALSE,유럽,북유럽,유럽,에든버러,,,,,
+ESP,ES,es,스페인,Kingdom of Spain,Spain,Reino de España,주권국가,,TRUE,유럽,남유럽,유럽,마드리드,Madrid,40,-4,EUR,.es
+SVK,SK,sk,슬로바키아,Slovak Republic,Slovakia,Slovenská republika,주권국가,,TRUE,유럽,중부유럽,유럽,브라티슬라바,Bratislava,48.66666666,19.5,EUR,.sk
+SVN,SI,si,슬로베니아,Republic of Slovenia,Slovenia,Republika Slovenija,주권국가,,TRUE,유럽,중부유럽,유럽,류블랴나,Ljubljana,46.11666666,14.81666666,EUR,.si
+SYR,SY,sy,시리아,Syrian Arab Republic,Syria,الجمهورية العربية السورية,주권국가,,TRUE,아시아,서아시아,아시아,다마스쿠스,Damascus,35,38,SYP,".sy, سوريا."
+SLE,SL,sl,시에라리온,Republic of Sierra Leone,Sierra Leone,Republic of Sierra Leone,주권국가,,TRUE,아프리카,서아프리카,아프리카,프리타운,Freetown,8.5,-11.5,SLL,.sl
+SXM,SX,sx,신트마르턴,Sint Maarten,Sint Maarten,Sint Maarten,속령·자치령,NLD,FALSE,아메리카,카리브,아메리카,필립스뷔르흐,Philipsburg,18.033333,-63.05,ANG,.sx
+SGP,SG,sg,싱가포르,Republic of Singapore,Singapore,新加坡共和国,주권국가,,TRUE,아시아,동남아시아,아시아,싱가포르 (도시국가),Singapore,1.36666666,103.8,SGD,".sg, .新加坡, .சிங்கப்பூர்"
+ARE,AE,ae,아랍에미리트,United Arab Emirates,United Arab Emirates,الإمارات العربية المتحدة,주권국가,,TRUE,아시아,서아시아,아시아,아부다비,Abu Dhabi,24,54,AED,".ae, امارات."
+ABW,AW,aw,아루바,Aruba,Aruba,Aruba,속령·자치령,NLD,FALSE,아메리카,카리브,아메리카,오라녜스타트,Oranjestad,12.5,-69.96666666,AWG,.aw
+ARM,AM,am,아르메니아,Republic of Armenia,Armenia,Հայաստանի Հանրապետություն,주권국가,,TRUE,아시아,서아시아,아시아,예레반,Yerevan,40,45,AMD,.am
+ARG,AR,ar,아르헨티나,Argentine Republic,Argentina,República Argentina,주권국가,,TRUE,아메리카,남아메리카,아메리카,부에노스아이레스,Buenos Aires,-34,-64,ARS,.ar
+ISL,IS,is,아이슬란드,Iceland,Iceland,Ísland,주권국가,,TRUE,유럽,북유럽,유럽,레이캬비크,Reykjavik,65,-18,ISK,.is
+HTI,HT,ht,아이티,Republic of Haiti,Haiti,République d'Haïti,주권국가,,TRUE,아메리카,카리브,아메리카,포르토프랭스,Port-au-Prince,19,-72.41666666,HTG,.ht
+IRL,IE,ie,아일랜드,Republic of Ireland,Ireland,Éire,주권국가,,TRUE,유럽,북유럽,유럽,더블린,Dublin,53,-8,EUR,.ie
+AZE,AZ,az,아제르바이잔,Republic of Azerbaijan,Azerbaijan,Azərbaycan Respublikası,주권국가,,TRUE,아시아,서아시아,아시아,바쿠,Baku,40.5,47.5,AZN,.az
+AFG,AF,af,아프가니스탄,Afghanistan,Afghanistan,افغانستان,주권국가,,TRUE,아시아,남아시아,아시아,카불,Kabul,33,65,AFN,.af
+AND,AD,ad,안도라,Principality of Andorra,Andorra,Principat d'Andorra,주권국가,,TRUE,유럽,남유럽,유럽,안도라라베야,Andorra la Vella,42.5,1.5,EUR,.ad
+ALB,AL,al,알바니아,Republic of Albania,Albania,Republika e Shqipërisë,주권국가,,TRUE,유럽,남동유럽,유럽,티라나,Tirana,41,20,ALL,.al
+DZA,DZ,dz,알제리,People's Democratic Republic of Algeria,Algeria,الجمهورية الجزائرية,주권국가,,TRUE,아프리카,북아프리카,아프리카,알제,Algiers,28,3,DZD,".dz, الجزائر."
+AGO,AO,ao,앙골라,Republic of Angola,Angola,República de Angola,주권국가,,TRUE,아프리카,중앙아프리카,아프리카,루안다,Luanda,-12.5,18.5,AOA,.ao
+ATG,AG,ag,앤티가바부다,Antigua and Barbuda,Antigua and Barbuda,Antigua and Barbuda,주권국가,,TRUE,아메리카,카리브,아메리카,세인트존스,Saint John's,17.05,-61.8,XCD,.ag
+ERI,ER,er,에리트레아,State of Eritrea,Eritrea,ሃገረ ኤርትራ,주권국가,,TRUE,아프리카,동아프리카,아프리카,아스마라,Asmara,15,39,ERN,.er
+SWZ,SZ,sz,에스와티니,Kingdom of Eswatini,Eswatini,Umbuso weSwatini,주권국가,,TRUE,아프리카,남아프리카,아프리카,음바바네,Lobamba,-26.5,31.5,"SZL, ZAR",.sz
+EST,EE,ee,에스토니아,Republic of Estonia,Estonia,Eesti Vabariik,주권국가,,TRUE,유럽,북유럽,유럽,탈린,Tallinn,59,26,EUR,.ee
+ECU,EC,ec,에콰도르,Republic of Ecuador,Ecuador,República del Ecuador,주권국가,,TRUE,아메리카,남아메리카,아메리카,키토,Quito,-2,-77.5,USD,.ec
+ETH,ET,et,에티오피아,Federal Democratic Republic of Ethiopia,Ethiopia,የኢትዮጵያ ፌዴራላዊ ዲሞክራሲያዊ ሪፐብሊክ,주권국가,,TRUE,아프리카,동아프리카,아프리카,아디스아바바,Addis Ababa,8,38,ETB,.et
+SLV,SV,sv,엘살바도르,Republic of El Salvador,El Salvador,República de El Salvador,주권국가,,TRUE,아메리카,중앙아메리카,아메리카,산살바도르,San Salvador,13.83333333,-88.91666666,USD,.sv
+GBR,GB,gb,영국,United Kingdom,United Kingdom,United Kingdom of Great Britain and Northern Ireland,주권국가,,TRUE,유럽,북유럽,유럽,런던,London,54,-2,GBP,.uk
+YEM,YE,ye,예멘,Republic of Yemen,Yemen,الجمهورية اليمنية,주권국가,,TRUE,아시아,서아시아,아시아,사나,Sana'a,15,48,YER,.ye
+OMN,OM,om,오만,Sultanate of Oman,Oman,سلطنة عُمان,주권국가,,TRUE,아시아,서아시아,아시아,무스카트,Muscat,21,57,OMR,.om
+AUT,AT,at,오스트리아,Republic of Austria,Austria,Republik Österreich,주권국가,,TRUE,유럽,중부유럽,유럽,빈,Vienna,47.33333333,13.33333333,EUR,.at
+HND,HN,hn,온두라스,Republic of Honduras,Honduras,República de Honduras,주권국가,,TRUE,아메리카,중앙아메리카,아메리카,테구시갈파,Tegucigalpa,15,-86.5,HNL,.hn
+JOR,JO,jo,요르단,Hashemite Kingdom of Jordan,Jordan,المملكة الأردنية الهاشمية,주권국가,,TRUE,아시아,서아시아,아시아,암만,Amman,31,36,JOD,".jo, الاردن."
+UGA,UG,ug,우간다,Republic of Uganda,Uganda,Republic of Uganda,주권국가,,TRUE,아프리카,동아프리카,아프리카,캄팔라,Kampala,1,32,UGX,.ug
+URY,UY,uy,우루과이,Oriental Republic of Uruguay,Uruguay,República Oriental del Uruguay,주권국가,,TRUE,아메리카,남아메리카,아메리카,몬테비데오,Montevideo,-33,-56,UYU,.uy
+UZB,UZ,uz,우즈베키스탄,Republic of Uzbekistan,Uzbekistan,Oʻzbekiston Respublikasi,주권국가,,TRUE,아시아,중앙아시아,아시아,타슈켄트,Tashkent,41,64,UZS,.uz
+UKR,UA,ua,우크라이나,Ukraine,Ukraine,Україна,주권국가,,TRUE,유럽,동유럽,유럽,키이우,Kyiv,49,32,UAH,".ua, .укр"
+GB-WLS,,gb-wls,웨일스,Wales,,Wales / Cymru,국가 구성 지역,GBR,FALSE,유럽,북유럽,유럽,카디프,,,,,
+IRQ,IQ,iq,이라크,Republic of Iraq,Iraq,جمهورية العراق,주권국가,,TRUE,아시아,서아시아,아시아,바그다드,Baghdad,33,44,IQD,.iq
+IRN,IR,ir,이란,Islamic Republic of Iran,Iran,جمهوری اسلامی ایران,주권국가,,TRUE,아시아,남아시아,아시아,테헤란,Tehran,32,53,IRR,".ir, ایران."
+ISR,IL,il,이스라엘,State of Israel,Israel,מְדִינַת יִשְׂרָאֵל,주권국가,,TRUE,아시아,서아시아,아시아,예루살렘 (이스라엘 주장 · 국제적 논란 있음),Jerusalem,31.47,35.13,ILS,.il
+EGY,EG,eg,이집트,Arab Republic of Egypt,Egypt,جمهورية مصر العربية,주권국가,,TRUE,아프리카,북아프리카,아프리카,카이로,Cairo,27,30,EGP,".eg, .مصر"
+ITA,IT,it,이탈리아,Italian Republic,Italy,Repubblica Italiana,주권국가,,TRUE,유럽,남유럽,유럽,로마,Rome,42.83333333,12.83333333,EUR,.it
+IND,IN,in,인도,Republic of India,India,भारत गणराज्य,주권국가,,TRUE,아시아,남아시아,아시아,뉴델리,New Delhi,20,77,INR,.in
+IDN,ID,id,인도네시아,Republic of Indonesia,Indonesia,Republik Indonesia,주권국가,,TRUE,아시아,동남아시아,아시아,자카르타,Jakarta,-5,120,IDR,.id
+JPN,JP,jp,일본,Japan,Japan,日本国,주권국가,,TRUE,아시아,동아시아,아시아,도쿄,Tokyo,36,138,JPY,".jp, .みんな"
+GB-ENG,,gb-eng,잉글랜드,England,,England,국가 구성 지역,GBR,FALSE,유럽,북유럽,유럽,런던,,,,,
+JAM,JM,jm,자메이카,Jamaica,Jamaica,Jamaica,주권국가,,TRUE,아메리카,카리브,아메리카,킹스턴,Kingston,18.25,-77.5,JMD,.jm
+ZMB,ZM,zm,잠비아,Republic of Zambia,Zambia,Republic of Zambia,주권국가,,TRUE,아프리카,동아프리카,아프리카,루사카,Lusaka,-15,30,ZMW,.zm
+GNQ,GQ,gq,적도기니,Republic of Equatorial Guinea,Equatorial Guinea,República de Guinea Ecuatorial,주권국가,,TRUE,아프리카,중앙아프리카,아프리카,말라보,Malabo,2,10,XAF,.gq
+GEO,GE,ge,조지아,Georgia,Georgia,საქართველო,주권국가,,TRUE,아시아,서아시아,아시아,트빌리시,Tbilisi,42,43.5,GEL,.ge
+CAF,CF,cf,중앙아프리카공화국,Central African Republic,Central African Republic,République centrafricaine,주권국가,,TRUE,아프리카,중앙아프리카,아프리카,방기,Bangui,7,21,XAF,.cf
+CHN,CN,cn,중화인민공화국,People's Republic of China,China,中华人民共和国,주권국가,,TRUE,아시아,동아시아,아시아,베이징,Beijing,35,105,CNY,".cn, .中国, .中國, .公司, .网络"
+DJI,DJ,dj,지부티,Republic of Djibouti,Djibouti,République de Djibouti,주권국가,,TRUE,아프리카,동아프리카,아프리카,지부티시,Djibouti,11.5,43,DJF,.dj
+GIB,GI,gi,지브롤터,Gibraltar,Gibraltar,Gibraltar,속령·자치령,GBR,FALSE,유럽,남유럽,유럽,(없음 · 영국 해외영토),Gibraltar,36.13333333,-5.35,GIP,.gi
+ZWE,ZW,zw,짐바브웨,Republic of Zimbabwe,Zimbabwe,Republic of Zimbabwe,주권국가,,TRUE,아프리카,동아프리카,아프리카,하라레,Harare,-20,30,"BWP, CNY, EUR, GBP, INR, JPY, USD, ZAR, ZWB",.zw
+TCD,TD,td,차드,Republic of Chad,Chad,République du Tchad,주권국가,,TRUE,아프리카,중앙아프리카,아프리카,은자메나,N'Djamena,15,19,XAF,.td
+CZE,CZ,cz,체코,Czech Republic,Czechia,Česká republika,주권국가,,TRUE,유럽,중부유럽,유럽,프라하,Prague,49.75,15.5,CZK,.cz
+CHL,CL,cl,칠레,Republic of Chile,Chile,República de Chile,주권국가,,TRUE,아메리카,남아메리카,아메리카,산티아고,Santiago,-30,-71,CLP,.cl
+CMR,CM,cm,카메룬,Republic of Cameroon,Cameroon,République du Cameroun,주권국가,,TRUE,아프리카,중앙아프리카,아프리카,야운데,Yaoundé,6,12,XAF,.cm
+CPV,CV,cv,카보베르데,Republic of Cabo Verde,Cape Verde,República de Cabo Verde,주권국가,,TRUE,아프리카,서아프리카,아프리카,프라이아,Praia,16,-24,CVE,.cv
+KAZ,KZ,kz,카자흐스탄,Republic of Kazakhstan,Kazakhstan,Қазақстан Республикасы,주권국가,,TRUE,아시아,중앙아시아,아시아,아스타나,Astana,48,68,KZT,".kz, .қаз"
+QAT,QA,qa,카타르,State of Qatar,Qatar,دولة قطر,주권국가,,TRUE,아시아,서아시아,아시아,도하,Doha,25.5,51.25,QAR,".qa, قطر."
+ES-CT,,cat,카탈루냐,Catalonia,,Catalunya,국가 구성 지역,ESP,FALSE,유럽,남유럽,FIFA 비회원·지역대표,바르셀로나,,,,,
+KHM,KH,kh,캄보디아,Kingdom of Cambodia,Cambodia,ព្រះរាជាណាចក្រកម្ពុជា,주권국가,,TRUE,아시아,동남아시아,아시아,프놈펜,Phnom Penh,13,105,"KHR, USD",.kh
+CAN,CA,ca,캐나다,Canada,Canada,Canada,주권국가,,TRUE,아메리카,북아메리카,아메리카,오타와,Ottawa,60,-95,CAD,.ca
+KEN,KE,ke,케냐,Republic of Kenya,Kenya,Jamhuri ya Kenya,주권국가,,TRUE,아프리카,동아프리카,아프리카,나이로비,Nairobi,1,38,KES,.ke
+COM,KM,km,코모로,Union of the Comoros,Comoros,Udzima wa Komori,주권국가,,TRUE,아프리카,동아프리카,아프리카,모로니,Moroni,-12.16666666,44.25,KMF,.km
+XKX,XK,xk,코소보,Republic of Kosovo,Kosovo,Republika e Kosovës,부분 승인 국가,,FALSE,유럽,남동유럽,유럽,프리슈티나,Pristina,42.666667,21.166667,EUR,.xk
+CRI,CR,cr,코스타리카,Republic of Costa Rica,Costa Rica,República de Costa Rica,주권국가,,TRUE,아메리카,중앙아메리카,아메리카,산호세,San José,10,-84,CRC,.cr
+CIV,CI,ci,코트디부아르,Republic of Côte d'Ivoire,Ivory Coast,République de Côte d'Ivoire,주권국가,,TRUE,아프리카,서아프리카,아프리카,야무수크로,Yamoussoukro,8,-5,XOF,.ci
+COL,CO,co,콜롬비아,Republic of Colombia,Colombia,República de Colombia,주권국가,,TRUE,아메리카,남아메리카,아메리카,보고타,Bogotá,4,-72,COP,.co
+COG,CG,cg,콩고,Republic of the Congo,Republic of the Congo,République du Congo,주권국가,,TRUE,아프리카,중앙아프리카,아프리카,브라자빌,Brazzaville,-1,15,XAF,.cg
+COD,CD,cd,콩고민주공화국,Democratic Republic of the Congo,DR Congo,République démocratique du Congo,주권국가,,TRUE,아프리카,중앙아프리카,아프리카,킨샤사,Kinshasa,0,25,CDF,.cd
+CUB,CU,cu,쿠바,Republic of Cuba,Cuba,República de Cuba,주권국가,,TRUE,아메리카,카리브,아메리카,아바나,Havana,21.5,-80,"CUC, CUP",.cu
+KWT,KW,kw,쿠웨이트,State of Kuwait,Kuwait,دولة الكويت,주권국가,,TRUE,아시아,서아시아,아시아,쿠웨이트시티,Kuwait City,29.5,45.75,KWD,.kw
+COK,CK,ck,쿡 제도,Cook Islands,Cook Islands,Kūki Āirani,자유연합국,NZL,FALSE,오세아니아,폴리네시아,오세아니아,아바루아,Avarua,-21.23333333,-159.76666666,"CKD, NZD",.ck
+CUW,CW,cw,퀴라소,Curaçao,Curaçao,Kòrsou,속령·자치령,NLD,FALSE,아메리카,카리브,아메리카,빌렘스타트,Willemstad,12.116667,-68.933333,ANG,.cw
+HRV,HR,hr,크로아티아,Republic of Croatia,Croatia,Republika Hrvatska,주권국가,,TRUE,유럽,남동유럽,유럽,자그레브,Zagreb,45.16666666,15.5,EUR,.hr
+KGZ,KG,kg,키르기스스탄,Kyrgyz Republic,Kyrgyzstan,Кыргыз Республикасы,주권국가,,TRUE,아시아,중앙아시아,아시아,비슈케크,Bishkek,41,75,KGS,.kg
+KIR,KI,ki,키리바시,Republic of Kiribati,Kiribati,Ribaberiki Kiribati,주권국가,,TRUE,오세아니아,미크로네시아,오세아니아,타라와,South Tarawa,1.41666666,173,"AUD, KID",.ki
+CYP,CY,cy,키프로스,Republic of Cyprus,Cyprus,Κυπριακή Δημοκρατία,주권국가,,TRUE,유럽,남유럽,아시아,니코시아,Nicosia,35,33,EUR,.cy
+THA,TH,th,타이,Kingdom of Thailand,Thailand,ราชอาณาจักรไทย,주권국가,,TRUE,아시아,동남아시아,아시아,방콕,Bangkok,15,100,THB,".th, .ไทย"
+TJK,TJ,tj,타지키스탄,Republic of Tajikistan,Tajikistan,Ҷумҳурии Тоҷикистон,주권국가,,TRUE,아시아,중앙아시아,아시아,두샨베,Dushanbe,39,71,TJS,.tj
+PYF,PF,pf,타히티,Tahiti (French Polynesia),French Polynesia,Tahiti / Polynésie française,속령·자치령,FRA,FALSE,오세아니아,폴리네시아,오세아니아,파페에테,Papeetē,-15,-140,XPF,.pf
+TZA,TZ,tz,탄자니아,United Republic of Tanzania,Tanzania,Jamhuri ya Muungano wa Tanzania,주권국가,,TRUE,아프리카,동아프리카,아프리카,도도마,Dodoma,-6,35,TZS,.tz
+TGO,TG,tg,토고,Togolese Republic,Togo,République togolaise,주권국가,,TRUE,아프리카,서아프리카,아프리카,로메,Lomé,8,1.16666666,XOF,.tg
+TON,TO,to,통가,Kingdom of Tonga,Tonga,Puleʻanga Fakatuʻi ʻo Tonga,주권국가,,TRUE,오세아니아,폴리네시아,오세아니아,누쿠알로파,Nuku'alofa,-20,-175,TOP,.to
+TKM,TM,tm,투르크메니스탄,Turkmenistan,Turkmenistan,Türkmenistan,주권국가,,TRUE,아시아,중앙아시아,아시아,아시가바트,Ashgabat,40,60,TMT,.tm
+TUV,TV,tv,투발루,Tuvalu,Tuvalu,Tuvalu,주권국가,,TRUE,오세아니아,폴리네시아,오세아니아,푸나푸티,Funafuti,-8,178,"AUD, TVD",.tv
+TUN,TN,tn,튀니지,Republic of Tunisia,Tunisia,الجمهورية التونسية,주권국가,,TRUE,아프리카,북아프리카,아프리카,튀니스,Tunis,34,9,TND,.tn
+TUR,TR,tr,튀르키예,Republic of Türkiye,Türkiye,Türkiye Cumhuriyeti,주권국가,,TRUE,아시아,서아시아,아시아,앙카라,Ankara,39,35,TRY,.tr
+TTO,TT,tt,트리니다드토바고,Republic of Trinidad and Tobago,Trinidad and Tobago,Republic of Trinidad and Tobago,주권국가,,TRUE,아메리카,카리브,아메리카,포트오브스페인,Port of Spain,11,-61,TTD,.tt
+CN-XZ,,bod,티베트,Tibet,,བོད་,국가 구성 지역,CHN,FALSE,아시아,동아시아,FIFA 비회원·지역대표,라싸,,,,,
+PAN,PA,pa,파나마,Republic of Panama,Panama,República de Panamá,주권국가,,TRUE,아메리카,중앙아메리카,아메리카,파나마시티,Panama City,9,-80,"PAB, USD",.pa
+PRY,PY,py,파라과이,Republic of Paraguay,Paraguay,República del Paraguay,주권국가,,TRUE,아메리카,남아메리카,아메리카,아순시온,Asunción,-23,-58,PYG,.py
+PAK,PK,pk,파키스탄,Islamic Republic of Pakistan,Pakistan,اسلامی جمہوریہ پاکستان,주권국가,,TRUE,아시아,남아시아,아시아,이슬라마바드,Islamabad,30,70,PKR,.pk
+PNG,PG,pg,파푸아뉴기니,Independent State of Papua New Guinea,Papua New Guinea,Papua Niugini,주권국가,,TRUE,오세아니아,멜라네시아,오세아니아,포트모르즈비,Port Moresby,-6,147,PGK,.pg
+PLW,PW,pw,팔라우,Republic of Palau,Palau,Beluu er a Belau,주권국가,,TRUE,오세아니아,미크로네시아,오세아니아,응에룰무드,Ngerulmud,7.5,134.5,USD,.pw
+PSE,PS,ps,팔레스타인,State of Palestine,Palestine,دولة فلسطين,부분 승인 국가,,FALSE,아시아,서아시아,아시아,동예루살렘 (라말라에 정부),Ramallah,31.9,35.2,"EGP, ILS, JOD",".ps, فلسطين."
+FRO,FO,fo,페로 제도,Faroe Islands,Faroe Islands,Føroyar,속령·자치령,DNK,FALSE,유럽,북유럽,유럽,토르스하운,Tórshavn,62,-7,"DKK, FOK",.fo
+PER,PE,pe,페루,Republic of Peru,Peru,República del Perú,주권국가,,TRUE,아메리카,남아메리카,아메리카,리마,Lima,-10,-76,PEN,.pe
+PRT,PT,pt,포르투갈,Portuguese Republic,Portugal,República Portuguesa,주권국가,,TRUE,유럽,남유럽,유럽,리스본,Lisbon,39.5,-8,EUR,.pt
+POL,PL,pl,폴란드,Republic of Poland,Poland,Rzeczpospolita Polska,주권국가,,TRUE,유럽,중부유럽,유럽,바르샤바,Warsaw,52,20,PLN,.pl
+PRI,PR,pr,푸에르토리코,Puerto Rico,Puerto Rico,Puerto Rico,속령·자치령,USA,FALSE,아메리카,카리브,아메리카,산후안,San Juan,18.25,-66.5,USD,.pr
+FRA,FR,fr,프랑스,French Republic,France,République française,주권국가,,TRUE,유럽,서유럽,유럽,파리,Paris,46,2,EUR,.fr
+FJI,FJ,fj,피지,Republic of Fiji,Fiji,Matanitu Tugalala o Viti,주권국가,,TRUE,오세아니아,멜라네시아,오세아니아,수바,Suva,-18,175,FJD,.fj
+FIN,FI,fi,핀란드,Republic of Finland,Finland,Suomen tasavalta,주권국가,,TRUE,유럽,북유럽,유럽,헬싱키,Helsinki,64,26,EUR,.fi
+PHL,PH,ph,필리핀,Republic of the Philippines,Philippines,Republika ng Pilipinas,주권국가,,TRUE,아시아,동남아시아,아시아,마닐라,Manila,13,122,PHP,.ph
+HUN,HU,hu,헝가리,Hungary,Hungary,Magyarország,주권국가,,TRUE,유럽,중부유럽,유럽,부다페스트,Budapest,47,20,HUF,.hu
+AUS,AU,au,호주,Commonwealth of Australia,Australia,Commonwealth of Australia,주권국가,,TRUE,오세아니아,오스트레일리아·뉴질랜드,오세아니아,캔버라,Canberra,-27,133,AUD,.au
+HKG,HK,hk,홍콩,Hong Kong,Hong Kong,香港,특별행정구,CHN,FALSE,아시아,동아시아,아시아,(없음 · 특별행정구),City of Victoria,22.267,114.188,HKD,".hk, .香港"

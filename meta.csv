@@ -1,0 +1,19 @@
+tab,column,meaning,shown_on_site
+countries,id,"공통 열쇠. ISO 3166-1 알파-3 코드. 코소보는 XKX, 지역은 ISO 3166-2(예: GB-ENG)",N
+countries,code,예전 사이트 코드. 주소의 #gh 같은 링크에 쓰임,N
+countries,kind,주권국가 / 부분 승인 국가 / 자유연합국 / 속령·자치령 / 특별행정구 / 국가 구성 지역 / 분쟁 지역,N
+countries,parent_id,속령·지역이 속한 나라의 id,N
+countries,"continent, subregion","지리 기준 대륙·소지역 (UN 지역 구분, world-countries 5.1.0)",N
+countries,region_dic,사이트 지역 탭에 쓰는 기존 분류,Y
+countries,"center_lat, center_lng",나라 대략 중심 좌표 (수도 좌표 아님),N
+stats,population,인구. 출처·기준 연도는 옆 칸. 비어 있으면 검증 필요,Y
+stats,area_km2,면적(km²),Y
+traits,landlocked,바다에 닿지 않는 내륙국,N
+traits,no_land_border,다른 나라와 육지 국경이 없음 (섬나라 등),N
+borders,type,육지 / 월경지(본토에서 떨어진 땅의 국경) / 해외영토(본토 밖 영토의 국경),N
+languages,lang_code,ISO 639-3 언어 코드. 공용어 기준 (world-countries 5.1.0),N
+flag,"colors, symbols",사이트의 색으로 찾기·상징으로 찾기 필터,Y
+flag,layout,국기 배치(가로줄/세로줄/십자 등). 채울 예정,N
+emblem,symbols,국장에 들어간 상징. 채울 예정,N
+anthem,title_meaning,국가 제목 뜻 (예전에는 코드 안에 있던 14개),Y
+vocab,definition,태그·색 하나하나의 정의. 채울 예정,N
