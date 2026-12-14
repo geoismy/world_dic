@@ -300,6 +300,12 @@
   .m-ring { fill: none; stroke: #f94144; stroke-width: 2px; vector-effect: non-scaling-stroke; opacity: .7; }
   .map-more { display: inline-block; margin-top: 8px; font-size: 12px; color: var(--accent); text-decoration: none; }
   .map-more:hover { text-decoration: underline; }
+  .lyrics-box { grid-column: 1 / -1; }
+  .lyr-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px 28px; }
+  .lyr { font-size: 15px; line-height: 1.8; color: var(--ink); }
+  .lyr.ko { color: #2d2a3a; }
+  .lyr-lang { font-size: 12px; color: var(--ink-faint); margin-bottom: 4px; }
+  .lyr-v { font-size: 12px; font-weight: 700; color: #37003C; margin-top: 8px; }
   .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; align-items: start; }
   .info-box { border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; min-width: 0; }
   .info-box .info-section-title { font-size: 11px; }
@@ -623,6 +629,7 @@ function csvToCountry(row) {
     footballDesc: row.football_desc || '', footballWiki: row.football_wiki || '',
     anthem: { title: row.anthem_title || '', sub: row.anthem_sub || '' },
     anthemYoutube: row.anthem_youtube || '',
+    lyrics: parseAnthemText(row.anthem_lyrics || ''),
     population: row.population || '',
     area: row.area || '',
     popAreaSource: row.pop_area_source || '',
@@ -846,6 +853,7 @@ function compareBar(labelKo, valStr, krVal, fmt, unitName) {
   let cmpText;
   if (ratio >= 1) cmpText = `남한의 약 <b>${ratio>=10?Math.round(ratio):ratio.toFixed(1)}배</b>`;
   else if (ratio < 0.01) cmpText = `남한의 약 <b>${Math.round(1/ratio).toLocaleString('ko-KR')}분의 1</b>`;
+  else if (ratio >= 0.5) cmpText = `남한의 약 <b>${(ratio).toFixed(2)}배</b>`;
   else cmpText = `남한의 약 <b>${(ratio).toFixed(2)}배</b> (${Math.round(1/ratio)}분의 1)`;
   return `<div class="compare-row">
     <div class="cmp-label"><span>${labelKo}</span><b>${fmt(v)}</b></div>
@@ -893,6 +901,16 @@ function renderPage(c) {
     anthemBox += `<a class="yt-btn-sm" href="${ytSearchUrl(c.en)}" target="_blank" rel="noopener">▶ 유튜브에서 찾기</a>`;
   }
   parts.push(anthemBox + `</div>`);
+
+  if (c.lyrics) {
+    const verseHtml = (blk) => blk.verses.map(v =>
+      (v.title ? `<div class="lyr-v">${v.title}</div>` : '') + v.lines.map(l => `<div>${l}</div>`).join('')).join('');
+    let lb = `<div class="info-box lyrics-box"><div class="info-section-title">국가 가사</div><div class="lyr-cols">`;
+    lb += `<div class="lyr"><div class="lyr-lang">${c.lyrics.original.lang || '원문'}</div>${verseHtml(c.lyrics.original)}</div>`;
+    if (c.lyrics.translation) lb += `<div class="lyr ko"><div class="lyr-lang">${c.lyrics.translation.lang || '한국어 번역'}</div>${verseHtml(c.lyrics.translation)}</div>`;
+    lb += `</div></div>`;
+    parts.push(lb);
+  }
 
   if (c.language || greetHtml) {
     let block = `<div class="info-box"><div class="info-section-title">언어와 인사</div>`;
