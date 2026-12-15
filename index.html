@@ -141,6 +141,8 @@
     display: flex; align-items: center; justify-content: center; transition: all 0.15s;
   }
   .nf-btn:hover { background: #24272D; color: #fff; }
+  .nf-dice { font-size: 15px; }
+  .nf-dice:hover { background: var(--hl); border-color: var(--hl); }
   .nf-info { font-size: 15px; font-weight: 700; }
   /* 공지 패널: 절대배치라 공간 안 먹음, ⓘ 호버/클릭 시 표시 */
   #notice-float .nf-panel {
@@ -496,7 +498,7 @@
 
 <nav id="sidebar">
   <div id="mobile-topbar">
-    <div id="mtb-title" onclick="selectRandom()" title="랜덤 나라·지역 보기">🗺️ 세계 상징 사전 <span id="mtb-credit">v2.0(20261215)</span></div>
+    <div id="mtb-title" onclick="selectRandom()" title="랜덤 나라·지역 보기">🗺️ 세계 상징 사전 <span id="mtb-credit">v2.1(20261215)</span></div>
     <button id="mobile-list-toggle" onclick="toggleMobileList()">
       <span id="mlt-current"></span>
       <span id="mlt-label">나라·지역 선택</span>
@@ -509,7 +511,7 @@
       <h1 style="cursor:pointer;text-align:center;" onclick="selectRandom()" title="랜덤 나라·지역 보기">🗺️ 세계 상징 사전</h1>
       <div class="sb-row"><a class="sb-home" href="https://geois.my" target="_blank" rel="noopener">geois.my ↗</a><button class="sb-dice" type="button" title="아무 나라·지역이나 보기" aria-label="랜덤 나라·지역 보기" onclick="selectRandom()">🎲</button></div>
       <a class="sb-say" href="https://docs.google.com/forms/d/e/1FAIpQLSc_nThwrj47AqSrIIoTxp0An0NiE2phmqv5JEPyId8oCvnQaw/viewform" target="_blank" rel="noopener" title="틀린 내용이나 안 나오는 그림을 알려 주세요">한마디 남기기</a>
-      <p style="font-size:9px;margin-top:6px;letter-spacing:0.03em;text-align:center;">v2.0(20261215)</p>
+      <p style="font-size:9px;margin-top:6px;letter-spacing:0.03em;text-align:center;">v2.1(20261215)</p>
     </div>
   </div>
   <div id="mob-links"><a href="https://geois.my" target="_blank" rel="noopener">geois.my ↗</a><button class="sb-dice" type="button" title="아무 나라·지역이나 보기" aria-label="랜덤 나라·지역 보기" onclick="selectRandom()">🎲</button><a class="mob-say" href="https://docs.google.com/forms/d/e/1FAIpQLSc_nThwrj47AqSrIIoTxp0An0NiE2phmqv5JEPyId8oCvnQaw/viewform" target="_blank" rel="noopener">한마디 남기기</a></div>
@@ -549,6 +551,7 @@
       <button class="nf-btn nf-info" title="안내 보기" aria-label="안내" onclick="document.getElementById('notice-float').classList.toggle('show-panel')">ⓘ</button>
       <button class="nf-btn" title="이전 (←)" onclick="navCountry(-1)">←</button>
       <button class="nf-btn" title="다음 (→)" onclick="navCountry(1)">→</button>
+      <button class="nf-btn nf-dice" title="아무 나라·지역이나 보기" aria-label="랜덤 나라·지역 보기" onclick="selectRandom()">🎲</button>
     </div>
     <div class="nf-panel">
       <div class="nf-h">이렇게 써 보세요</div>
