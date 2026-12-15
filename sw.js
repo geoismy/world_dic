@@ -1,7 +1,7 @@
 // 세계 상징 사전 - Service Worker
 // 국기·국장 그림을 캐시해서 느린 인터넷에서도 빠르게 로드
 
-const CACHE = 'wsd-img-v1';
+const CACHE = 'wsd-img-v2';  // v1에는 실패한 그림이 저장돼 있을 수 있어 버림
 
 self.addEventListener('install', function() {
   self.skipWaiting();
@@ -34,9 +34,14 @@ self.addEventListener('fetch', function(event) {
     caches.open(CACHE).then(function(cache) {
       return cache.match(event.request).then(function(cached) {
         if (cached) return cached;
-        return fetch(event.request).then(function(response) {
-          if (response.ok || response.type === 'opaque') cache.put(event.request, response.clone());
+        // 다른 사이트 그림은 cors로 받아야 '제대로 받았는지'를 알 수 있음
+        // (예전 방식은 결과가 가려져서, 실패한 응답까지 저장돼 그림이 계속 안 보였음)
+        var req = (isWiki || isThumb) ? new Request(url, { mode: 'cors', credentials: 'omit' }) : event.request;
+        return fetch(req).then(function(response) {
+          if (response.ok) cache.put(event.request, response.clone());  // 성공한 그림만 저장
           return response;
+        }, function() {
+          return fetch(event.request);  // cors가 안 되면 원래 방식으로 받되 저장하지 않음
         });
       });
     })

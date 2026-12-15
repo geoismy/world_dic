@@ -724,11 +724,26 @@ function imgBox(src, kind, alt) {
   return '<div class="sym-img ' + kind + ' loading">'
     + '<img src="' + src + '" alt="' + alt + '" data-src="' + src + '" decoding="async"'
     + ' onload="this.parentNode.classList.remove(\'loading\')"'
-    + ' onerror="this.parentNode.classList.remove(\'loading\');this.parentNode.classList.add(\'failed\')"'
+    + ' onerror="imgError(this)"'
     + ' onclick="openLightbox(this.src, this.alt)">'
     + '<button class="retry" onclick="retryImg(this)">↻ 다시 시도</button>'
     + '<span class="zoom-hint">⤢ 누르면 크게</span>'
     + '</div>';
+}
+
+// 위키미디어가 잠깐 거절(접속 많음)하는 경우가 있어서 한 번은 저절로 다시 받아 봄
+function imgError(img) {
+  var box = img.parentNode;
+  if (!img.dataset.tried) {
+    img.dataset.tried = '1';
+    setTimeout(function() {
+      var u = img.dataset.src;
+      img.src = u + (u.indexOf('?') < 0 ? '?' : '&') + 'r=' + Date.now();
+    }, 1500);
+    return;
+  }
+  box.classList.remove('loading');
+  box.classList.add('failed');
 }
 
 function retryImg(btn) {
@@ -737,7 +752,8 @@ function retryImg(btn) {
   box.classList.remove('failed');
   box.classList.add('loading');
   img.src = '';
-  setTimeout(function() { img.src = img.dataset.src; }, 60);
+  var u = img.dataset.src;
+  setTimeout(function() { img.src = u + (u.indexOf('?') < 0 ? '?' : '&') + 'r=' + Date.now(); }, 60);
 }
 
 function openLightbox(src, alt) {
