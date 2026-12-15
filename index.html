@@ -141,8 +141,6 @@
     display: flex; align-items: center; justify-content: center; transition: all 0.15s;
   }
   .nf-btn:hover { background: #24272D; color: #fff; }
-  .nf-dice { font-size: 15px; }
-  .nf-dice:hover { background: var(--hl); }
   .nf-info { font-size: 15px; font-weight: 700; }
   /* 공지 패널: 절대배치라 공간 안 먹음, ⓘ 호버/클릭 시 표시 */
   #notice-float .nf-panel {
@@ -154,8 +152,10 @@
     opacity: 0; visibility: hidden; transform: translateY(-4px); transition: all 0.18s;
     pointer-events: none;
   }
-  #notice-float:hover .nf-panel,
+  #notice-float:has(.nf-info:hover) .nf-panel,
+  #notice-float .nf-panel:hover,
   #notice-float.show-panel .nf-panel { opacity: 1; visibility: visible; transform: translateY(0); pointer-events: auto; }
+  #notice-float .nf-panel::before { content: ''; position: absolute; top: -10px; left: 0; right: 0; height: 10px; }
   #notice-float .nf-panel a { color: var(--hl); font-weight: 700; text-decoration: underline; }
   #notice-float .nf-panel a:hover { color: var(--ink); }
   #notice-float .nf-h { font-weight: 700; color: var(--ink); margin-bottom: 3px; }
@@ -477,7 +477,6 @@
       border: 1px solid var(--border);
     }
     .nf-btn { width: 38px; height: 38px; font-size: 16px; }
-    .nf-dice { font-size: 17px; }
     .nf-info { font-size: 17px; }
     /* 공지 패널: 하단바 위로 펼침 */
     #notice-float .nf-panel {
@@ -546,7 +545,6 @@
       <button class="nf-btn nf-info" title="안내 보기" aria-label="안내" onclick="document.getElementById('notice-float').classList.toggle('show-panel')">ⓘ</button>
       <button class="nf-btn" title="이전 (←)" onclick="navCountry(-1)">←</button>
       <button class="nf-btn" title="다음 (→)" onclick="navCountry(1)">→</button>
-      <button class="nf-btn nf-dice" title="랜덤 (주사위)" onclick="selectRandom()">🎲</button>
     </div>
     <div class="nf-panel">
       <div class="nf-h">이렇게 써 보세요</div>
