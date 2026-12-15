@@ -57,6 +57,10 @@
   #sidebar-header p { font-size: 9px; color: var(--sb-text-dim); margin-top: 2px; letter-spacing: 0.04em; }
   .sb-home { display: block; width: fit-content; margin: 8px auto 0; padding: 3px 11px; border: 1px solid var(--sb-text-dim); border-radius: 99px; background: rgba(255,255,255,0.08); font-size: 11px; line-height: 1.5; color: var(--sb-text); text-decoration: none; letter-spacing: 0.02em; transition: background .15s, color .15s, border-color .15s; }
   .sb-home:hover { background: var(--sb-text); color: var(--sb-bg); border-color: var(--sb-text); }
+  .sb-row { display: flex; justify-content: center; align-items: center; gap: 6px; margin-top: 8px; flex-wrap: nowrap; }
+  .sb-row .sb-home { margin: 0; white-space: nowrap; }
+  .sb-dice { flex-shrink: 0; padding: 0 10px; height: 25px; border: 1px solid var(--hl); border-radius: 99px; background: var(--hl); color: #fff; font-size: 13px; line-height: 1; cursor: pointer; font-family: inherit; transition: background .15s, transform .15s; }
+  .sb-dice:hover { background: #D9472A; transform: rotate(-12deg); }
   .sb-say { display: block; width: fit-content; margin: 6px auto 0; padding: 3px 11px; border: 1px solid var(--hl); border-radius: 99px; font-size: 11px; line-height: 1.5; color: var(--sb-text); text-decoration: none; transition: background .15s, color .15s; }
   .sb-say:hover { background: var(--hl); color: #fff; }
   #mob-links { display: none; }
@@ -500,12 +504,12 @@
   <div id="sidebar-header">
     <div>
       <h1 style="cursor:pointer;text-align:center;" onclick="selectRandom()" title="랜덤 나라·지역 보기">🗺️ 세계 상징 사전</h1>
-      <a class="sb-home" href="https://geois.my" target="_blank" rel="noopener">geois.my ↗</a>
+      <div class="sb-row"><a class="sb-home" href="https://geois.my" target="_blank" rel="noopener">geois.my ↗</a><button class="sb-dice" type="button" title="아무 나라·지역이나 보기" aria-label="랜덤 나라·지역 보기" onclick="selectRandom()">🎲</button></div>
       <a class="sb-say" href="https://docs.google.com/forms/d/e/1FAIpQLSc_nThwrj47AqSrIIoTxp0An0NiE2phmqv5JEPyId8oCvnQaw/viewform" target="_blank" rel="noopener" title="틀린 내용이나 안 나오는 그림을 알려 주세요">한마디 남기기</a>
       <p style="font-size:9px;margin-top:6px;letter-spacing:0.03em;text-align:center;">v2.0(20261215)</p>
     </div>
   </div>
-  <div id="mob-links"><a href="https://geois.my" target="_blank" rel="noopener">geois.my ↗</a><a class="mob-say" href="https://docs.google.com/forms/d/e/1FAIpQLSc_nThwrj47AqSrIIoTxp0An0NiE2phmqv5JEPyId8oCvnQaw/viewform" target="_blank" rel="noopener">한마디 남기기</a></div>
+  <div id="mob-links"><a href="https://geois.my" target="_blank" rel="noopener">geois.my ↗</a><button class="sb-dice" type="button" title="아무 나라·지역이나 보기" aria-label="랜덤 나라·지역 보기" onclick="selectRandom()">🎲</button><a class="mob-say" href="https://docs.google.com/forms/d/e/1FAIpQLSc_nThwrj47AqSrIIoTxp0An0NiE2phmqv5JEPyId8oCvnQaw/viewform" target="_blank" rel="noopener">한마디 남기기</a></div>
   <div id="search-wrap">
     <input id="search" type="text" placeholder="나라·지역 검색..." />
   </div>
