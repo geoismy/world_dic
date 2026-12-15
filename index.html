@@ -266,7 +266,8 @@
   .kw-item.active { border-color: #37003C; font-weight: 700; }
   .sym-cards { display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start; }
   .sym-card { flex: 1 1 300px; min-width: 0; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; }
-  .sym-img { position: relative; width: 100%; aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center; padding: 6%; }
+  /* 세 상징 그림 칸은 같은 높이로 고정 → 아래 풀이가 같은 줄에서 시작 */
+  .sym-img { position: relative; width: 100%; height: clamp(170px, 24vh, 240px); display: flex; align-items: center; justify-content: center; padding: 14px 16px; }
   .sym-img { background: #ffffff; border-bottom: 1px solid var(--border); }
   .sym-img img { max-width: 100%; max-height: 100%; object-fit: contain; cursor: zoom-in; display: block; }
   .sym-img.flag img { border: 1px solid var(--border); }
@@ -277,6 +278,9 @@
   .sym-img.failed img { visibility: hidden; }
   .sym-img.failed .retry { display: block; }
   .sym-img .empty { font-size: 14px; color: var(--ink-faint); }
+  .sym-img .zoom-hint { position: absolute; right: 8px; bottom: 8px; background: rgba(55,0,60,.88); color: #fff; font-size: 11px; padding: 3px 8px; border-radius: 4px; pointer-events: none; }
+  .sym-img:hover .zoom-hint { background: #37003C; }
+  .sym-img.loading .zoom-hint, .sym-img.failed .zoom-hint { display: none; }
   .sym-body { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 8px; }
   .sym-body h3 { font-size: 17px; font-weight: 700; color: var(--ink); }
   .sym-body .col-desc { font-size: 14px; line-height: 1.85; }
@@ -723,6 +727,7 @@ function imgBox(src, kind, alt) {
     + ' onerror="this.parentNode.classList.remove(\'loading\');this.parentNode.classList.add(\'failed\')"'
     + ' onclick="openLightbox(this.src, this.alt)">'
     + '<button class="retry" onclick="retryImg(this)">↻ 다시 시도</button>'
+    + '<span class="zoom-hint">⤢ 누르면 크게</span>'
     + '</div>';
 }
 
