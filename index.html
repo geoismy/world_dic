@@ -40,6 +40,9 @@
   #sidebar-header { padding: 1rem 0.9rem 0.7rem; border-bottom: 1px solid var(--sb-line); flex-shrink: 0; }
   #sidebar-header h1 { font-family: 'Noto Serif KR', serif; font-size: 14px; font-weight: 600; letter-spacing: -0.01em; color: #fff; line-height: 1.3; word-break: keep-all; }
   #sidebar-header p { font-size: 9px; color: var(--sb-text-dim); margin-top: 2px; letter-spacing: 0.04em; }
+  .sb-home { display: block; text-align: center; margin-top: 5px; font-size: 11px; color: var(--sb-text-sub); text-decoration: none; letter-spacing: 0.02em; }
+  .sb-home:hover { color: #fff; text-decoration: underline; }
+  #mob-links { display: none; }
   #notice-wrap { padding: 0.55rem 0.9rem; border-bottom: 1px solid var(--sb-line); flex-shrink: 0; font-size: 9px; line-height: 1.5; color: var(--hl); letter-spacing: 0.02em; }
   #notice-wrap a { color: var(--hl); font-weight: 600; text-decoration: underline; white-space: nowrap; }
   #search-wrap { padding: 0.55rem 0.9rem; border-bottom: 1px solid var(--sb-line); flex-shrink: 0; }
@@ -267,7 +270,7 @@
   .sym-cards { display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start; }
   .sym-card { flex: 1 1 300px; min-width: 0; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; }
   /* 세 상징 그림 칸은 같은 높이로 고정 → 아래 풀이가 같은 줄에서 시작 */
-  .sym-img { position: relative; width: 100%; height: clamp(170px, 24vh, 240px); display: flex; align-items: center; justify-content: center; padding: 14px 16px; }
+  .sym-img { position: relative; width: 100%; height: clamp(220px, 34vh, 320px); display: flex; align-items: center; justify-content: center; padding: 14px 16px; }
   .sym-img { background: #ffffff; border-bottom: 1px solid var(--border); }
   .sym-img img { max-width: 100%; max-height: 100%; object-fit: contain; cursor: zoom-in; display: block; }
   .sym-img.flag img { border: 1px solid var(--border); }
@@ -357,9 +360,12 @@
   .ib-greet { display: flex; gap: 6px; }
   .ib-greet span:first-child { flex: 0 0 44px; font-size: 11px; color: var(--ink-faint); padding-top: 1px; }
   .mb-head { display: flex; justify-content: space-between; font-size: 12px; }
-  .mb-track { position: relative; height: 8px; background: #e3e8ec; border-radius: 4px; margin: 3px 0 2px; }
-  .mb-fill { height: 8px; background: #d52b1e; border-radius: 4px; }
-  .mb-kr { position: absolute; top: -3px; width: 2px; height: 14px; background: #37003C; }
+  .mb-rows { display: grid; grid-template-columns: auto 1fr; align-items: center; column-gap: 6px; row-gap: 3px; margin: 4px 0 2px; }
+  .mb-name { font-size: 10px; color: var(--ink-muted); max-width: 6.5em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .mb-name.kr { color: #185FA5; font-weight: 700; }
+  .mb-track { position: relative; height: 7px; background: #e3e8ec; border-radius: 4px; }
+  .mb-fill { height: 7px; background: #d52b1e; border-radius: 4px; }
+  .mb-fill.kr { background: #378ADD; }
   .mb-note { font-size: 11px; color: var(--ink-faint); margin-bottom: 6px; }
   #map-modal { position: fixed; inset: 0; z-index: 450; background: rgba(10,10,20,.6); display: none; align-items: center; justify-content: center; padding: 4vh 4vw; }
   #map-modal.open { display: flex; }
@@ -383,8 +389,8 @@
   .yt-thumb .play::after { content: ''; border-style: solid; border-width: 11px 0 11px 18px; border-color: transparent transparent transparent #fff; margin-left: 4px; }
   #lightbox { position: fixed; inset: 0; z-index: 500; background: rgba(10,10,20,.88); display: none; align-items: center; justify-content: center; padding: 3vh 3vw; cursor: zoom-out; }
   #lightbox.open { display: flex; }
-  #lightbox img { max-width: 100%; max-height: 100%; object-fit: contain; background: #fff; border-radius: 4px; }
-  #lightbox img.vec { width: min(94vw, 94vh); height: min(94vw, 94vh); }
+  #lightbox img { display: block; background: #fff; border-radius: 4px; box-sizing: content-box; padding: 16px; }
+  #lightbox img.flag { padding: 0; border-radius: 0; box-shadow: 0 0 0 1px rgba(255,255,255,.35); }
   @media (max-width: 640px) {
     #page-body { padding: 1rem 1rem 6rem; }
   }
@@ -413,6 +419,9 @@
     #mtb-credit { display: inline; font-family: 'Noto Sans KR', sans-serif; font-size: 9px; font-weight: 400; color: var(--sb-text-dim); margin-left: 4px; }
     /* 펼쳤을 때 헤더(타이틀 중복) 숨김 */
     #sidebar-header { display: none; }
+    #mob-links { display: flex; justify-content: space-between; align-items: center; padding: 8px 14px; border-bottom: 1px solid var(--sb-line); font-size: 12px; }
+    #mob-links a { color: var(--sb-text); text-decoration: none; }
+    #mob-links span { font-size: 10px; color: var(--sb-text-dim); }
     #mobile-list-toggle {
       display: flex !important; width: auto; border: none; border-bottom: none;
       padding: 12px 0.5rem; justify-content: flex-end; flex: 1; text-align: right;
@@ -470,9 +479,11 @@
   <div id="sidebar-header">
     <div>
       <h1 style="cursor:pointer;text-align:center;" onclick="selectRandom()" title="랜덤 나라·지역 보기">🗺️ 세계 상징 사전</h1>
-      <p style="font-size:9px;margin-top:5px;letter-spacing:0.03em;text-align:center;">20261215</p>
+      <a class="sb-home" href="https://geois.my" target="_blank" rel="noopener">geois.my ↗</a>
+      <p style="font-size:9px;margin-top:3px;letter-spacing:0.03em;text-align:center;">20261215</p>
     </div>
   </div>
+  <div id="mob-links"><a href="https://geois.my" target="_blank" rel="noopener">geois.my ↗</a></div>
   <div id="search-wrap">
     <input id="search" type="text" placeholder="나라·지역 검색..." />
   </div>
@@ -725,7 +736,7 @@ function imgBox(src, kind, alt) {
     + '<img src="' + src + '" alt="' + alt + '" data-src="' + src + '" decoding="async"'
     + ' onload="this.parentNode.classList.remove(\'loading\')"'
     + ' onerror="imgError(this)"'
-    + ' onclick="openLightbox(this.src, this.alt)">'
+    + ' onclick="openLightbox(this.src, this.alt, \'' + kind + '\')">'
     + '<button class="retry" onclick="retryImg(this)">↻ 다시 시도</button>'
     + '<span class="zoom-hint">⤢ 누르면 크게</span>'
     + '</div>';
@@ -756,13 +767,31 @@ function retryImg(btn) {
   setTimeout(function() { img.src = u + (u.indexOf('?') < 0 ? '?' : '&') + 'r=' + Date.now(); }, 60);
 }
 
-function openLightbox(src, alt) {
+function openLightbox(src, alt, kind) {
   var lb = document.getElementById('lightbox');
   var img = lb.querySelector('img');
+  var isFlag = kind === 'flag';
+  img.classList.toggle('flag', isFlag);
+  img.style.width = img.style.height = '';
+  img.style.visibility = 'hidden';
+  img.onload = function() { fitLightbox(img, isFlag, /\.svg($|\?)/i.test(src)); img.style.visibility = ''; };
   img.src = src; img.alt = alt || '';
-  img.classList.toggle('vec', /\.svg($|\?)/i.test(src));
   lb.classList.add('open');
+  if (img.complete && img.naturalWidth) img.onload();
 }
+
+// 그림 비율 그대로 화면에 맞춤 (흰 바탕이 그림 밖으로 남지 않게)
+function fitLightbox(img, isFlag, isVec) {
+  var pad = isFlag ? 0 : 32;
+  var maxW = window.innerWidth * 0.94 - pad, maxH = window.innerHeight * 0.94 - pad;
+  var nw = img.naturalWidth, nh = img.naturalHeight;
+  if (!nw || !nh) { nw = nh = Math.min(maxW, maxH); }
+  var s = Math.min(maxW / nw, maxH / nh);
+  if (!isVec) s = Math.min(s, 2);   // 사진 파일은 2배까지만 키움 (흐려지지 않게)
+  img.style.width = Math.round(nw * s) + 'px';
+  img.style.height = Math.round(nh * s) + 'px';
+}
+
 function closeLightbox() { document.getElementById('lightbox').classList.remove('open'); }
 
 function iconSrc(c, size) {
@@ -958,14 +987,18 @@ function compareBar(labelKo, valStr, krVal, fmt, unitName) {
   </div>`;
 }
 
-function miniBar(label, valStr, krVal, fmt) {
+function miniBar(label, valStr, krVal, fmt, name, isKr) {
   const v = parseNum(valStr);
   if (v == null) return '';
+  const head = `<div class="mb-head"><span>${label}</span><b>${fmt(v)}</b></div>`;
+  if (isKr) return head;
   const maxV = Math.max(v, krVal);
+  const w = x => Math.max(1.5, x / maxV * 100);
   const r = v / krVal;
   const note = r >= 10 ? `남한의 약 ${Math.round(r)}배` : r >= 0.5 ? `남한의 약 ${r.toFixed(1)}배` : `남한의 약 ${Math.round(1 / r).toLocaleString('ko-KR')}분의 1`;
-  return `<div class="mb-head"><span>${label}</span><b>${fmt(v)}</b></div>`
-    + `<div class="mb-track"><div class="mb-fill" style="width:${Math.max(1.5, v / maxV * 100)}%"></div><div class="mb-kr" style="left:calc(${krVal / maxV * 100}% - 1px)"></div></div>`
+  return head
+    + `<div class="mb-rows"><span class="mb-name" title="${name}">${name}</span><div class="mb-track"><div class="mb-fill" style="width:${w(v)}%"></div></div>`
+    + `<span class="mb-name kr">남한</span><div class="mb-track"><div class="mb-fill kr" style="width:${w(krVal)}%"></div></div></div>`
     + `<div class="mb-note">${note}</div>`;
 }
 
@@ -1022,8 +1055,9 @@ function renderPage(c) {
   if (c.language || greets) band.push(`<div class="ib ib-lang"><div class="ib-t">언어와 인사</div>${c.language ? `<div class="ib-lang-name">${c.language}</div>` : ''}${greets}</div>`);
 
   // ⑤ 규모 (남한과 비교)
-  const mb = miniBar('인구', c.population, KR_POP, fmtPop) + miniBar('면적', c.area, KR_AREA, fmtArea);
-  if (mb) band.push(`<div class="ib ib-size"><div class="ib-t">규모 (세로선 = 남한)</div>${mb}${c.popAreaSource ? `<div class="mb-note">출처: ${c.popAreaSource}</div>` : ''}</div>`);
+  const isKr = c.id === 'KOR';
+  const mb = miniBar('인구', c.population, KR_POP, fmtPop, c.name, isKr) + miniBar('면적', c.area, KR_AREA, fmtArea, c.name, isKr);
+  if (mb) band.push(`<div class="ib ib-size"><div class="ib-t">${isKr ? '규모 (다른 나라 비교의 기준)' : '규모 (남한과 비교)'}</div>${mb}${c.popAreaSource ? `<div class="mb-note">출처: ${c.popAreaSource}</div>` : ''}</div>`);
 
   document.getElementById('info-band').innerHTML = band.join('');
   showLocMap(c);
