@@ -152,8 +152,10 @@
     opacity: 0; visibility: hidden; transform: translateY(-4px); transition: all 0.18s;
     pointer-events: none;
   }
-  #notice-float:has(.nf-info:hover) .nf-panel,
-  #notice-float .nf-panel:hover,
+  @media (hover: hover) {
+    #notice-float:has(.nf-info:hover) .nf-panel,
+    #notice-float .nf-panel:hover { opacity: 1; visibility: visible; transform: translateY(0); pointer-events: auto; }
+  }
   #notice-float.show-panel .nf-panel { opacity: 1; visibility: visible; transform: translateY(0); pointer-events: auto; }
   #notice-float .nf-panel::before { content: ''; position: absolute; top: -10px; left: 0; right: 0; height: 10px; }
   #notice-float .nf-panel a { color: var(--hl); font-weight: 700; text-decoration: underline; }
@@ -1461,6 +1463,18 @@ if ('serviceWorker' in navigator) {
 showRandomTrivia();
 applyBandState();
 loadFromSheet();
+
+// ⓘ 안내창: ⓘ 말고 다른 곳(화살표 포함)을 누르거나 키를 누르면 닫기
+(function(){
+  const nf = document.getElementById('notice-float');
+  if (!nf) return;
+  const close = () => nf.classList.remove('show-panel');
+  document.addEventListener('click', e => {
+    if (e.target.closest('.nf-info') || e.target.closest('.nf-panel')) return;
+    close();
+  }, true);
+  document.addEventListener('keydown', close);
+})();
 </script>
 </body>
 </html>
