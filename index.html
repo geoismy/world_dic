@@ -267,6 +267,8 @@
   .kw-item img { width: 100%; aspect-ratio: 4 / 3; object-fit: contain; background: var(--paper-dark); border: 1px solid var(--border); border-radius: 4px; }
   .kw-item:hover { border-color: #c9bcd3; }
   .kw-item.active { border-color: #37003C; font-weight: 700; }
+  .kw-item img { background: #fff; }
+  .kw-kind { font-style: normal; font-size: 11px; color: #6b5a75; font-weight: 400; }
   .sym-cards { display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start; }
   .sym-card { flex: 1 1 300px; min-width: 0; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; }
   /* 세 상징 그림 칸은 같은 높이로 고정 → 아래 풀이가 같은 줄에서 시작 */
@@ -709,6 +711,12 @@ function csvToCountry(row) {
     greetThanks: row.greet_thanks || '', greetLove: row.greet_love || '',
     nicknames: row.nicknames ? row.nicknames.split(',').map(s=>s.trim()).filter(Boolean) : [],
     tags: row.tags ? row.tags.split(',').map(s=>s.trim()).filter(Boolean) : [],
+    // 상징별 태그: 키워드 목록에서 그 요소가 들어 있는 그림(국기→국장→축구)을 보여 줄 때 씀
+    symTags: {
+      flag: row.flag_tags ? row.flag_tags.split(',').map(s=>s.trim()).filter(Boolean) : [],
+      emblem: row.emblem_tags ? row.emblem_tags.split(',').map(s=>s.trim()).filter(Boolean) : [],
+      football: row.football_tags ? row.football_tags.split(',').map(s=>s.trim()).filter(Boolean) : []
+    },
     colors: row.colors ? row.colors.split(',').map(s=>s.trim()).filter(Boolean) : [],
     emblem: row.emblem_url || '', flag: row.flag_url || '', football: row.football_url || '',
     footballDesc: row.football_desc || '', footballWiki: row.football_wiki || '',
@@ -1209,10 +1217,23 @@ function renderKwPanel() {
   if (!panel) return;
   if (!activeTagFilter) { panel.hidden = true; return; }
   panel.hidden = false;
-  document.getElementById('kw-grid').innerHTML = filtered.map((c, i) =>
-    `<button class="kw-item${i === currentIdx ? ' active' : ''}" onclick="selectCountry(${i})" title="${c.name}">`
-    + `<img src="${iconSrc(c, 'm')}" alt="${c.name} 국기" loading="lazy" onerror="this.src='${c.flag}'"><span>${c.name}</span></button>`
-  ).join('');
+  document.getElementById('kw-grid').innerHTML = filtered.map((c, i) => {
+    const pic = kwPicture(c);
+    return `<button class="kw-item${i === currentIdx ? ' active' : ''}" onclick="selectCountry(${i})" title="${c.name} ${pic.label}">`
+      + `<img src="${pic.src}" alt="${c.name} ${pic.label}" loading="lazy" onerror="this.onerror=null;this.src='${pic.fallback}'">`
+      + `<span>${c.name}${pic.kind !== 'flag' ? ` <em class="kw-kind">${pic.label}</em>` : ''}</span></button>`;
+  }).join('');
+}
+
+// 상징 키워드일 때는 그 요소가 실제로 들어 있는 그림을 보여 줌 (국기 → 국장 → 축구 엠블럼 순)
+function kwPicture(c) {
+  const flagPic = { kind: 'flag', label: '국기', src: iconSrc(c, 'm'), fallback: c.flag };
+  if (!activeTagFilter || activeTagFilter.type !== 'symbol') return flagPic;
+  const t = activeTagFilter.value, s = c.symTags || {};
+  if ((s.flag || []).includes(t)) return flagPic;
+  if ((s.emblem || []).includes(t) && c.emblem) return { kind: 'emblem', label: '국장', src: c.emblem, fallback: iconSrc(c, 'm') };
+  if ((s.football || []).includes(t) && c.football) return { kind: 'football', label: '축구', src: c.football, fallback: iconSrc(c, 'm') };
+  return flagPic;
 }
 
 function clearKeyword() {
@@ -1279,9 +1300,9 @@ function buildTagFilter() {
     (c.tags||[]).forEach(t => tagCount[t] = (tagCount[t]||0) + 1);
     (c.colors||[]).forEach(t => colorCount[t] = (colorCount[t]||0) + 1);
   });
-  // 빈도 내림차순 (동률이면 가나다)
+  // 색은 많이 쓰인 순(동률이면 가나다), 상징은 가나다순
   const byFreq = (counts) => Object.keys(counts).sort((a,b) => counts[b]-counts[a] || a.localeCompare(b,'ko'));
-  const sortedTags = byFreq(tagCount);
+  const sortedTags = Object.keys(tagCount).sort((a,b) => a.localeCompare(b,'ko'));
   const sortedColors = byFreq(colorCount);
   const container = document.getElementById('tag-pills');
   container.innerHTML = '';
