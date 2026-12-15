@@ -293,11 +293,7 @@
   .mean-list li { font-size: 14px; line-height: 1.7; padding-left: 10px; border-left: 3px solid #E6DED0; color: var(--ink); }
   .mean-list li b { display: block; font-size: 13px; color: #24272D; font-weight: 700; line-height: 1.5; }
   .desc-label { margin-top: 6px; font-size: 12px; font-weight: 700; color: var(--ink-faint); letter-spacing: .04em; }
-  .sym-body .col-desc.clamp { display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden; }
   .sym-body .col-desc.after-mean { color: var(--ink-muted); }
-  .sym-body .col-desc.clamp.after-mean { -webkit-line-clamp: 3; }
-  .more-btn { align-self: flex-start; background: transparent; color: #24272D; border: 1px solid #CFCBC3; border-radius: 6px; padding: 7px 12px; font-size: 13px; font-family: inherit; cursor: pointer; }
-  .more-btn:hover { background: #F3F0EA; }
   .sym-body .source-line { margin-top: 0; }
   .map-box { grid-column: span 2; }
   @media (max-width: 1100px) { .map-box { grid-column: auto; } }
@@ -1105,9 +1101,7 @@ function symCard(title, imgHtml, desc, emptyText, wiki, wikiLabel, meaning) {
   if (mean) body += mean;
   if (desc) {
     if (mean) body += `<div class="desc-label">해설</div>`;
-    const long = desc.length > (mean ? 90 : 140);
-    body += `<div class="col-desc${long ? ' clamp' : ''}${mean ? ' after-mean' : ''}">${desc.replace(/\n\n/g, '<br><br>')}</div>`;
-    if (long) body += `<button class="more-btn" onclick="toggleDesc(this)">해설 더 보기 ⌄</button>`;
+    body += `<div class="col-desc${mean ? ' after-mean' : ''}">${desc.replace(/\n\n/g, '<br><br>')}</div>`;
   } else {
     if (!mean) body += `<div class="coming-soon">${emptyText}</div>`;
   }
@@ -1115,11 +1109,6 @@ function symCard(title, imgHtml, desc, emptyText, wiki, wikiLabel, meaning) {
   return imgHtml + `<div class="sym-body">${body}</div>`;
 }
 
-function toggleDesc(btn) {
-  const d = btn.previousElementSibling;
-  const open = d.classList.toggle('clamp') === false;
-  btn.textContent = open ? '접기 ⌃' : '해설 더 보기 ⌄';
-}
 
 // ── 위치 지도 (컬러링 지도 데이터) ──
 let WORLD = null, worldP = null, mapSvg = null, mapWorld = false, mapCur = null;
