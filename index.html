@@ -128,18 +128,23 @@
   /* 공지 패널: 절대배치라 공간 안 먹음, ⓘ 호버/클릭 시 표시 */
   #notice-float .nf-panel {
     position: absolute; top: 38px; right: 0;
-    width: 250px; text-align: right; font-size: 9.5px; line-height: 1.6;
-    color: var(--ink-faint); letter-spacing: 0.01em;
-    background: rgba(255,255,255,0.97); border: 1px solid var(--border); border-radius: 8px;
-    padding: 9px 12px; box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+    width: 290px; max-width: calc(100vw - 24px); text-align: left; font-size: 11.5px; line-height: 1.6;
+    color: var(--ink-muted); letter-spacing: 0.01em;
+    background: #fff; border: 1px solid var(--border); border-radius: 8px;
+    padding: 11px 14px; box-shadow: 0 4px 16px rgba(0,0,0,0.12);
     opacity: 0; visibility: hidden; transform: translateY(-4px); transition: all 0.18s;
     pointer-events: none;
   }
   #notice-float:hover .nf-panel,
   #notice-float.show-panel .nf-panel { opacity: 1; visibility: visible; transform: translateY(0); pointer-events: auto; }
-  #notice-float .nf-panel a { color: var(--accent); font-weight: 500; text-decoration: underline; display: inline-block; margin-top: 4px; }
+  #notice-float .nf-panel a { color: var(--hl); font-weight: 700; text-decoration: underline; }
   #notice-float .nf-panel a:hover { color: var(--ink); }
-  #notice-float .nf-keyhint { margin-top: 5px; color: var(--ink-faint); font-weight: 400; }
+  #notice-float .nf-h { font-weight: 700; color: var(--ink); margin-bottom: 3px; }
+  #notice-float .nf-list { list-style: none; }
+  #notice-float .nf-list li { padding-left: 10px; position: relative; }
+  #notice-float .nf-list li::before { content: '·'; position: absolute; left: 1px; color: var(--hl); font-weight: 700; }
+  #notice-float .nf-src { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--border); font-size: 10.5px; color: var(--ink-faint); }
+  #notice-float .nf-note { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--border); }
   .nav-btn {
     border: 1px solid var(--border); background: #fff; border-radius: 3px;
     font-size: 13px; padding: 3px 10px; cursor: pointer; color: var(--ink-muted);
@@ -525,9 +530,15 @@
       <button class="nf-btn nf-dice" title="랜덤 (주사위)" onclick="selectRandom()">🎲</button>
     </div>
     <div class="nf-panel">
-      AI가 처리하는 일이다 보니<br>간혹 실수가 발생할 수 있습니다.<br>잘못된 정보를 알려주시면 직접 처리하겠습니다.
-      <a href="https://geotasoo.tistory.com/entry/%EC%84%B8%EA%B3%84-%EC%83%81%EC%A7%95-%EC%82%AC%EC%A0%84" target="_blank" rel="noopener">📝 응원 및 제보</a>
-      <div class="nf-keyhint">방향키(← → ↑ ↓)로 나라·지역을 넘길 수 있어요.</div>
+      <div class="nf-h">이렇게 써 보세요</div>
+      <ul class="nf-list">
+        <li>제목이나 🎲을 누르면 아무 나라나 골라 줘요</li>
+        <li>태그를 누르면 같은 상징을 가진 나라가 모여요</li>
+        <li>그림·지도를 누르면 크게 볼 수 있어요</li>
+        <li>방향키(← → ↑ ↓)로 나라·지역을 넘길 수 있어요</li>
+      </ul>
+      <div class="nf-src">그림: 위키미디어 공용·위키백과<br>축구 엠블럼은 각 협회의 것이에요<br>인구: 세계은행 2025 · 면적: world-countries</div>
+      <div class="nf-note">AI가 정리한 내용이라 간혹 틀린 곳이 있을 수 있어요.<br>잘못된 곳은 <a href="https://docs.google.com/forms/d/e/1FAIpQLSc_nThwrj47AqSrIIoTxp0An0NiE2phmqv5JEPyId8oCvnQaw/viewform" target="_blank" rel="noopener">한마디 남기기</a>로 알려 주세요.</div>
     </div>
   </div>
 
