@@ -480,11 +480,13 @@
     .nf-info { font-size: 17px; }
     /* 공지 패널: 하단바 위로 펼침 */
     #notice-float .nf-panel {
-      top: auto; bottom: 50px; right: 50%; transform: translateX(50%) translateY(4px);
+      top: auto; bottom: 58px; right: 50%;
       text-align: left;
     }
-    #notice-float:hover .nf-panel,
-    #notice-float.show-panel .nf-panel { transform: translateX(50%) translateY(0); }
+    #notice-float .nf-panel,
+    #notice-float:has(.nf-info:hover) .nf-panel,
+    #notice-float .nf-panel:hover,
+    #notice-float.show-panel .nf-panel { transform: translateX(50%); }
   }
 </style>
 </head>
