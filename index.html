@@ -839,19 +839,20 @@ function iconSrc(c, size) {
   return 'flags/' + (size === 'm' ? 'm/' : '') + c.id.toLowerCase() + '.png';
 }
 
-async function loadFromSheet() {
-  try {
-    const res = await fetch(SHEET_URL);
-    if (!res.ok) throw new Error('fetch failed');
-    const text = await res.text();
-    const rows = parseCSV(text);
-    COUNTRIES = rows.map(csvToCountry);
-    console.log('시트에서 로드:', COUNTRIES.length, '개 나라');
-  } catch(e) {
-    console.warn('시트 로드 실패, 로컬 데이터 사용:', e);
-    COUNTRIES = FALLBACK_COUNTRIES;
-  }
-  COUNTRIES.sort((a, b) => (a.name || '').localeCompare(b.name || '', 'ko'));
+// 데이터 불러오기 순서
+// 1) 이 브라우저에 저장해 둔 데이터가 있으면 그것으로 바로 그림
+// 2) data.json(시트에서 [사이트에 반영]을 누르면 만들어짐)을 받아 바뀌었으면 새로 고침
+// 3) data.json을 못 받으면 예전처럼 구글 시트에서 직접 읽음
+const DATA_URL = 'data.json';
+const CACHE_KEY = 'wsd-data-v1';
+let dataStamp = '';
+
+function rowsToCountries(rows) {
+  return rows.filter(r => r && r.code).map(csvToCountry)
+    .sort((a, b) => (a.name || '').localeCompare(b.name || '', 'ko'));
+}
+
+function renderFirst() {
   filtered = [...COUNTRIES];
   buildTagFilter();
   updateRegionCounts();
@@ -866,6 +867,73 @@ async function loadFromSheet() {
       selectRandom();
     }
   }
+}
+
+// 보고 있는 화면은 그대로 두고 목록·개수만 새 데이터로 바꿈
+function refreshQuietly() {
+  const keepCode = filtered[currentIdx] && filtered[currentIdx].code;
+  const q = (document.getElementById('search').value || '').trim().toLowerCase();
+  filtered = COUNTRIES.filter(c => {
+    const matchRegion = currentRegion === 'all' || c.region === currentRegion;
+    const matchQ = !q || c.name.includes(q) || c.en.toLowerCase().includes(q);
+    const matchTag = !activeTagFilter ||
+      (activeTagFilter.type === 'symbol' && (c.tags||[]).includes(activeTagFilter.value)) ||
+      (activeTagFilter.type === 'color' && (c.colors||[]).includes(activeTagFilter.value)) ||
+      (activeTagFilter.type === 'culture' && (c.cultureTags||[]).includes(activeTagFilter.value));
+    return matchRegion && matchQ && matchTag;
+  });
+  const k = keepCode ? filtered.findIndex(c => c.code === keepCode) : -1;
+  currentIdx = k >= 0 ? k : 0;
+  updateRegionCounts();
+  const listEl = document.getElementById('country-list');
+  const top = listEl ? listEl.scrollTop : 0;
+  buildList();
+  if (listEl) listEl.scrollTop = top;
+}
+
+async function loadFromSheet() {
+  let shown = false;
+  try {
+    const cached = JSON.parse(localStorage.getItem(CACHE_KEY) || 'null');
+    if (cached && Array.isArray(cached.rows) && cached.rows.length) {
+      COUNTRIES = rowsToCountries(cached.rows);
+      dataStamp = cached.updated || '';
+      renderFirst();
+      shown = true;
+    }
+  } catch (e) { /* 저장된 데이터가 없거나 깨짐 */ }
+
+  let fresh = null;
+  try {
+    const res = await fetch(DATA_URL, { cache: 'no-cache' });
+    if (res.ok) {
+      const d = await res.json();
+      if (d && Array.isArray(d.rows) && d.rows.length) fresh = d;
+    }
+  } catch (e) { console.warn('data.json 로드 실패:', e); }
+
+  if (!fresh && !shown) {
+    try {
+      const res = await fetch(SHEET_URL);
+      if (!res.ok) throw new Error('fetch failed');
+      fresh = { rows: parseCSV(await res.text()), updated: '' };
+      console.log('시트에서 직접 로드');
+    } catch (e) { console.warn('시트 로드 실패:', e); }
+  }
+
+  if (!fresh) {
+    if (!shown) { COUNTRIES = FALLBACK_COUNTRIES; renderFirst(); }
+    return;
+  }
+  if (shown && fresh.updated && fresh.updated === dataStamp) return;
+
+  if (fresh.updated) {
+    try { localStorage.setItem(CACHE_KEY, JSON.stringify(fresh)); } catch (e) { /* 저장 공간 부족 등 */ }
+  }
+  COUNTRIES = rowsToCountries(fresh.rows);
+  dataStamp = fresh.updated || '';
+  console.log('데이터 로드:', COUNTRIES.length, '개', dataStamp);
+  if (shown) refreshQuietly(); else renderFirst();
 }
 
 function updateRegionCounts() {
